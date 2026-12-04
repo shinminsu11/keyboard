@@ -35,6 +35,9 @@ class SsulKeyboardService : InputMethodService() {
     // "복사 -> 클립보드 열기"를 최근 동작으로 인정하는 시간
     private companion object {
         const val CLIPBOARD_RECENT_WINDOW_MS = 10_000L
+
+        // [진단] 먹통 원인 확인용 알림. 확인이 끝나면 false 로 바꾸면 꺼짐
+        const val DIAG_ENABLED = true
     }
 
     override fun onCreate() {
@@ -133,6 +136,87 @@ class SsulKeyboardService : InputMethodService() {
             normalizeClipboardText(
                 lastObservedClipboardText
             )
+    }
+
+    // ----------------------------------------------------
+    // [진단] 입력창 통신이 느리거나 끊기면 화면에 짧게 알려줍니다.
+    // ----------------------------------------------------
+    private val diagHandler =
+        android.os.Handler(android.os.Looper.getMainLooper())
+
+    private var diagLastToastAt = 0L
+
+    private var diagSeq = 0L
+
+    @Volatile
+    private var diagActiveId = 0L
+
+    private fun diagToast(msg: String) {
+
+        if (!DIAG_ENABLED) return
+
+        diagHandler.post {
+            try {
+                val now =
+                    android.os.SystemClock.uptimeMillis()
+
+                if (now - diagLastToastAt < 1500L) return@post
+
+                diagLastToastAt = now
+
+                android.widget.Toast.makeText(
+                    applicationContext,
+                    msg,
+                    android.widget.Toast.LENGTH_SHORT
+                ).show()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    // 호출 시작: 1초가 지나도 안 끝나면 "응답 없음" 알림
+    private fun diagBegin(name: String): Long {
+
+        if (!DIAG_ENABLED) return 0L
+
+        diagSeq += 1
+
+        val id = diagSeq
+
+        diagActiveId = id
+
+        diagHandler.postDelayed({
+            if (diagActiveId == id) {
+                diagToast("⛔ 입력창 응답 없음 1초+ ($name)")
+            }
+        }, 1000L)
+
+        return id
+    }
+
+    // 호출 끝: 0.3초 이상 걸렸으면 "지연" 알림
+    private fun diagEnd(name: String, id: Long, startNs: Long) {
+
+        if (!DIAG_ENABLED) return
+
+        if (diagActiveId == id) diagActiveId = 0L
+
+        val ms = (System.nanoTime() - startNs) / 1_000_000L
+
+        if (ms >= 300L) {
+            diagToast("⏱ 입력 지연 ${ms}ms ($name)")
+        }
+    }
+
+    private fun diagSlow(name: String, startNs: Long) {
+
+        if (!DIAG_ENABLED) return
+
+        val ms = (System.nanoTime() - startNs) / 1_000_000L
+
+        if (ms >= 300L) {
+            diagToast("⏱ 입력 지연 ${ms}ms ($name)")
+        }
     }
 
     override fun onDestroy() {
@@ -254,6 +338,8 @@ class SsulKeyboardService : InputMethodService() {
             currentInputConnection
                 ?: return
 
+        val diagT0 = System.nanoTime()
+
         try {
 
             val before =
@@ -278,6 +364,8 @@ class SsulKeyboardService : InputMethodService() {
             }
 
         } catch (_: Exception) {
+        } finally {
+            diagSlow("앞뒤글읽기", diagT0)
         }
     }
 
@@ -457,7 +545,14 @@ class SsulKeyboardService : InputMethodService() {
 
             val ic =
                 currentInputConnection
-                    ?: return
+                    ?: run {
+                        diagToast("⚠ 입력창 연결 없음 (commitText)")
+                        return
+                    }
+
+            val diagT0 = System.nanoTime()
+
+            val diagId = diagBegin("commitText")
 
             try {
 
@@ -501,6 +596,9 @@ class SsulKeyboardService : InputMethodService() {
             } catch (e: Exception) {
 
                 e.printStackTrace()
+            } finally {
+
+                diagEnd("commitText", diagId, diagT0)
             }
         }
 
@@ -511,11 +609,18 @@ class SsulKeyboardService : InputMethodService() {
 
             val ic =
                 currentInputConnection
-                    ?: return
+                    ?: run {
+                        diagToast("⚠ 입력창 연결 없음 (setComposing)")
+                        return
+                    }
 
             internalSelectionUntil =
                 android.os.SystemClock.uptimeMillis() +
                     180L
+
+            val diagT0 = System.nanoTime()
+
+            val diagId = diagBegin("setComposing")
 
             try {
 
@@ -591,6 +696,9 @@ class SsulKeyboardService : InputMethodService() {
             } catch (e: Exception) {
 
                 e.printStackTrace()
+            } finally {
+
+                diagEnd("setComposing", diagId, diagT0)
             }
         }
 
@@ -851,7 +959,14 @@ class SsulKeyboardService : InputMethodService() {
 
             val ic =
                 currentInputConnection
-                    ?: return
+                    ?: run {
+                        diagToast("⚠ 입력창 연결 없음 (deleteText)")
+                        return
+                    }
+
+            val diagT0 = System.nanoTime()
+
+            val diagId = diagBegin("deleteText")
 
             try {
 
@@ -1142,6 +1257,9 @@ class SsulKeyboardService : InputMethodService() {
             } catch (e: Exception) {
 
                 e.printStackTrace()
+            } finally {
+
+                diagEnd("deleteText", diagId, diagT0)
             }
         }
 
