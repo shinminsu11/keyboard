@@ -2177,15 +2177,15 @@ let up = key.getAttribute('data-up');
 let right = key.getAttribute('data-right');
 let down = key.getAttribute('data-down');
 
-if (Math.abs(diffX) > Math.abs(diffY) && diffX > 30 && right) {
+if (Math.abs(diffX) > Math.abs(diffY) && diffX > 35 && right) {
 appendHangul(right);
 return;
 }
-if (Math.abs(diffY) > Math.abs(diffX) && diffY < -30 && up) {
+if (Math.abs(diffY) > Math.abs(diffX) && diffY < -35 && up) {
 appendHangul(up);
 return;
 }
-if (Math.abs(diffY) > Math.abs(diffX) && diffY > 30 && down) {
+if (Math.abs(diffY) > Math.abs(diffX) && diffY > 35 && down) {
 appendHangul(down);
 return;
 }
@@ -2204,7 +2204,7 @@ if (key.getAttribute('data-left')) {
 }
 return;
 }
-if (Math.abs(diffX) < 30 && Math.abs(diffY) < 30) {
+if (Math.abs(diffX) < 35 && Math.abs(diffY) < 35) {
 appendHangul(base);
 }
 });
