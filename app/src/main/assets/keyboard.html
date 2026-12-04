@@ -2177,15 +2177,15 @@ let up = key.getAttribute('data-up');
 let right = key.getAttribute('data-right');
 let down = key.getAttribute('data-down');
 
-if (Math.abs(diffX) > Math.abs(diffY) && diffX > 18 && right) {
+if (Math.abs(diffX) > Math.abs(diffY) && diffX > 30 && right) {
 appendHangul(right);
 return;
 }
-if (Math.abs(diffY) > Math.abs(diffX) && diffY < -18 && up) {
+if (Math.abs(diffY) > Math.abs(diffX) && diffY < -30 && up) {
 appendHangul(up);
 return;
 }
-if (Math.abs(diffY) > Math.abs(diffX) && diffY > 18 && down) {
+if (Math.abs(diffY) > Math.abs(diffX) && diffY > 30 && down) {
 appendHangul(down);
 return;
 }
