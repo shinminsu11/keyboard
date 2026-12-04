@@ -1714,6 +1714,8 @@ class SsulKeyboardService : InputMethodService() {
         externalComposingActive =
             false
 
+        forceWebViewRedraw()
+
         if (::webView.isInitialized) {
 
             webView.evaluateJavascript(
@@ -1731,6 +1733,28 @@ class SsulKeyboardService : InputMethodService() {
 
             rememberActualSelection()
         }
+    }
+
+    // [추가] 키보드 창이 다시 보일 때 웹뷰가 화면을 다시 그리도록 알림
+    private fun forceWebViewRedraw() {
+
+        if (!::webView.isInitialized) return
+
+        try {
+
+            webView.onResume()
+
+            webView.invalidate()
+
+        } catch (_: Exception) {
+        }
+    }
+
+    override fun onWindowShown() {
+
+        super.onWindowShown()
+
+        forceWebViewRedraw()
     }
 
     override fun onEvaluateFullscreenMode(): Boolean {
