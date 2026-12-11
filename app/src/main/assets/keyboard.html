@@ -658,7 +658,7 @@ background: #e2e8f0;
 <div class="eng-key" style="visibility:hidden; background:transparent; box-shadow:none;"></div>
 <div class="eng-key func" id="shiftBtn" style="grid-column: span 1; font-size:20px;">⇧</div>
 <div class="eng-key eng-long" data-char="z" data-long="'"><span class="eng-sub">'</span><span class="key-text">z</span></div>
-<div class="eng-key eng-long" data-char="x" data-long='"''><span class="eng-sub">"</span><span class="key-text">x</span></div>
+<div class="eng-key eng-long" data-char="x" data-long='"'><span class="eng-sub">"</span><span class="key-text">x</span></div>
 <div class="eng-key eng-long" data-char="c" data-long="~"><span class="eng-sub">~</span><span class="key-text">c</span></div>
 <div class="eng-key eng-long" data-char="v" data-long="`"><span class="eng-sub">`</span><span class="key-text">v</span></div>
 <div class="eng-key eng-long" data-char="b" data-long="'"><span class="eng-sub">'</span><span class="key-text">b</span></div>
@@ -691,7 +691,6 @@ background: #e2e8f0;
 <div class="sym-key" onclick="appendSpecial('0')">0</div>
 <div class="sym-key" onclick="appendSpecial('~')">~</div>
 <div class="sym-key" onclick="appendSpecial('\'')">'</div>
-
 <div class="sym-key" onclick='appendSpecial("\"")'>"</div>
 <div class="sym-key" onclick="appendSpecial('.')">.</div>
 <div class="sym-key" onclick="appendSpecial(':')">:</div>
@@ -956,7 +955,6 @@ background: #e2e8f0;
 <div id="addHanjaModal" class="modal-overlay">
 <div class="modal-box">
 <div class="modal-header">
-
 <span class="modal-close" onclick="closeAddHanjaModal()">×</span>
 </div>
 <div style="font-size:12px; color:#666; margin-bottom:8px;" id="addHanjaTargetDesc"></div>
@@ -2684,7 +2682,6 @@ const DEFAULT_HANJA_DICT = {
 '명': [{c:'名', m:'이름 명'}, {c:'命', m:'목숨 명'}, {c:'明', m:'밝을 명'}, {c:'冥', m:'어두울 명'}, {c:'鳴', m:'울 명'},
 {c:'銘', m:'새길 명'}],
 '모': [{c:'母', m:'어미 모'}, {c:'毛', m:'터럭 모'}, {c:'模', m:'본뜰 모'}, {c:'謀', m:'꾀 모'}, {c:'貌', m:'얼굴 모'}, {c:'慕', m:'그리워할 모'}, {c:'募', m:'모을 모'}, {c:'某', m:'아무 모'}, {c:'矛', m:'창 모'}, {c:'侮', m:'업신여길 모'}],
-
 '목': [{c:'木', m:'나무 목'}, {c:'目', m:'눈 목'}, {c:'牧', m:'칠 목'}, {c:'睦', m:'화목 목'}],
 '몰': [{c:'沒', m:'빠질 몰'}, {c:'歿', m:'죽을 몰'}],
 '묘': [{c:'妙', m:'묘할 묘'}, {c:'墓', m:'무덤 묘'}, {c:'卯', m:'토끼 묘'}, {c:'苗', m:'모 묘'}, {c:'猫', m:'고양이 묘'},  {c:'廟', m:'사당 묘'}],
@@ -2721,7 +2718,6 @@ const DEFAULT_HANJA_DICT = {
 '벽': [{c:'壁', m:'벽 벽'}, {c:'碧', m:'푸를 벽'}, {c:'癖', m:'버릇 벽'}, {c:'僻', m:'후미질 벽'}],
 '사': [{c:'事', m:'일 사'}, {c:'四', m:'넉 사'}, {c:'死', m:'죽을 사'}, {c:'使', m:'하여금 사'}, {c:'社', m:'모일 사'}, {c:'士', m:'선비 사'}, {c:'史', m:'사기 사'}, {c:'思', m:'생각 사'}, {c:'私', m:'사사 사'}, {c:'沙', m:'모래 사'}, {c:'師',m:'스승 사'}],
 '삭': [{c:'朔', m:'초하루 삭'}, {c:'削', m:'깎을 삭'}],
-
 '산': [{c:'山', m:'뫼 산'}, {c:'産', m:'낳을 산'}, {c:'算', m:'셈 산'}, {c:'散', m:'흩을 산'}, {c:'傘', m:'우산 산'}, {c:'酸', m:'시다 산'}],
 '살': [{c:'殺', m:'죽일 살'}, {c:'撒', m:'뿌일 살'}, {c:'薩', m:'보살 살'}, {c:'乷', m:'음역자 살'}],
 '삼': [{c:'三', m:'석 삼'}, {c:'森', m:'수풀 삼'}, {c:'蔘', m:'인삼 삼'}, {c:'滲', m:'스며들 삼'}],
@@ -2732,7 +2728,6 @@ const DEFAULT_HANJA_DICT = {
 '색': [{c:'色', m:'빛 색'}],
 '생': [{c:'生', m:'날 생'}],
 '서': [{c:'書', m:'글 서'}, {c:'西', m:'서녘 서'}, {c:'序', m:'차례 서'}, {c:'徐', m:'천천할 서'}, {c:'署', m:'관청 서'}, {c:'恕', m:'용서 서'}, {c:'暑', m:'관청 서'}, {c:'誓', m:'맹세 서'}, {c:'緖', m:'실마리 서'}],
-
 '석': [{c:'石', m:'돌 석'}, {c:'夕', m:'저녁 석'}, {c:'昔', m:'옛 석'}, {c:'席', m:'자리 석'}, {c:'錫', m:'주석 석'}, {c:'釋', m:'풀 석'}, {c:'析', m:'나눌 석'}],
 '선': [{c:'先', m:'먼저 선'}, {c:'線', m:'줄 선'}, {c:'善', m:'착할 선'}, {c:'選', m:'가릴 선'}, {c:'鮮', m:'고울 선'}, {c:'仙', m:'신선 선'}, {c:'宣', m:'베풀 선'}, {c:'禪', m:'참선 선'}, {c:'船', m:'배 선'}, {c:'鮮', m:'고울 선'}],
 '설': [{c:'說', m:'말씀 설'}, {c:'雪', m:'눈 설'}, {c:'舌', m:'혀 설'}, {c:'設', m:'베풀 설'}],
@@ -2743,7 +2738,6 @@ const DEFAULT_HANJA_DICT = {
 '속': [{c:'速', m:'빠를 속'}, {c:'續', m:'이을 속'}, {c:'俗', m:'풍속 속'}, {c:'束', m:'묶을 속'}, {c:'屬', m:'속죄할 속'}],
 '손': [{c:'孫', m:'손자 손'}],
 '솔': [{c:'率', m:'거느릴 솔'}],
-  
 '송': [{c:'送', m:'보낼 송'}, {c:'松', m:'소나무 송'}, {c:'宋', m:'나라 송'}, {c:'訟', m:'송사할 송'}, {c:'誦', m:'욀 송'}, {c:'頌', m:'기릴 송'}],
 '수': [{c:'水', m:'물 수'}, {c:'手', m:'손 수'}, {c:'數', m:'셈 수'}, {c:'樹', m:'나무 수'}, {c:'秀', m:'빼어날 수'}, {c:'首', m:'머리 수'}, {c:'受', m:'받을 수'},{c:'壽', m:'목숨 수'}, {c:'修', m:'닦을 수'}, {c:'守', m:'지킬 수'}],
 '숙': [{c:'叔', m:'아재비 숙'}, {c:'宿', m:'잘 숙'}, {c:'淑', m:'맑을 숙'}, {c:'熟', m:'익을 숙'}, {c:'肅', m:'엄숙할 숙'}, {c:'菽', m:'콩 숙'}],
@@ -2820,7 +2814,6 @@ const DEFAULT_HANJA_DICT = {
 '잔': [{c:'殘', m:'남을 잔'}, {c:'盞', m:'잔 잔'}],
   '잠': [{c:'蠶', m:'누애 잠'}, {c:'潛', m:'잠길 잠'}, {c:'暫', m:'잠깐 잠'}, {c:'箴', m:'경계할 잠'}, {c:'岑', m:'봉우리 잠'}],
 '잡' : [{c:'雜', m:'삮일 잡'}, {c:'匝', m:'두루 잡'}],
-
 '장': [{c:'長', m:'길 장'}, {c:'張', m:'베풀 장'}, {c:'藏', m:'감출 장'},{c:'將', m:'장수 장'}, {c:'腸', m:'창자 장'}, {c:'場', m:'마당 장'}, {c:'章', m:'글 장'}, {c:'醬', m:'장 장'}, {c:'壯', m:'장할 장'}],
   '재': [{c:' 才', m:'재주 재'}, {c:'材', m:'재목 재'}, {c:'財', m:'재물 재'},
 {c:'在', m:'있을 재'}, {c:'再', m:'다시 재'}, {c:'災', m:'재앙 재'}, {c:'宰', m:'재상 재'}, {c:'哉', m:'어조사 재'},{c:'裁', m:'마를 재'}
@@ -2888,7 +2881,6 @@ const DEFAULT_HANJA_DICT = {
 '친': [{c:'親', m:'친할 친'}],
 '칠': [{c:'七', m:'일곱 칠'}, {c:'柒', m:'옻 칠'}],
 '침': [{c:'侵', m:'침노할 침'}, {c:'沈', m:'잠길 침'}, {c:'針', m:'바늘 침'}, {c:'鍼', m:'침 침'}, {c:'侵', m:'침범할 침'}, {c:'枕', m:'베개 침'}, {c:'寢', m:'잘 침'}],
-  
 '쾌': [{c:'快', m:'쾌할 쾌'}, {c:'夬', m:'터놓을 쾌'}],
 '타': [{c:'他', m:'다를 타'}, {c:'打', m:'칠 타'}],
 '탄': [{c:'炭', m:'숯 탄'}, {c:'彈', m:'탄알 탄'}, {c:'誕', m:'태아날 탄'},{c:'呑', m:'삼킬 탄'}, {c:'坦', m:'평탄 탄'}],
@@ -2904,7 +2896,6 @@ const DEFAULT_HANJA_DICT = {
 '특': [{c:'特', m:'특별할 특'}],
 '파': [{c:'波', m:'물결 파'}, {c:'破', m:'깨뜨릴 파'}, {c:'播', m:'뿌릴 파'}, {c:'派', m:'갈래 파'}, {c:'把', m:'잡을 파'}, {c:'罷', m:'파할 파'}, {c:'頗', m:'자못 파'}],
 '판': [{c:'判', m:'판단할 판'}, {c:'板', m:'널 판'}, {c:'版', m:'판목 판'}],
-
 '팔': [{c:'八', m:'여덟 팔'}],
 '패': [{c:'敗', m:'패할 패'}, {c:'貝', m:'조개 패'}, {c:'牌', m:'패 패'}, {c:'覇', m:'으뜸 패'}],
 '편': [{c:'便', m:'편할 편'}, {c:'片', m:'조각 편'}, {c:'篇', m:'책篇'}],
@@ -3113,7 +3104,7 @@ settingBtn.addEventListener('touchend', (e) => {
     let dx = t.clientX - sX;
     let dy = t.clientY - sY;
 
-    if (dx < -15 && Math.abs(dx) > Math.abs(dy)) {
+    if (dx < -25 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         commitCurrent(); 
         if (cursorPos > 0) cursorPos--; 
         updateScreen(); 
@@ -3127,7 +3118,7 @@ settingBtn.addEventListener('touchend', (e) => {
         }
         return;
     }
-    if (dx > 15 && Math.abs(dx) > Math.abs(dy)) {
+    if (dx > 25 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         commitCurrent(); 
         let charsList = Array.from(committedText);
         if (cursorPos < charsList.length) cursorPos++; 
