@@ -31,7 +31,7 @@ margin: 0;
 padding: 0;
 width: 100%;
 height: 100%;
-padding-bottom: env(safe-area-inset-bottom) !important;
+padding-bottom: env(safe-area-inset-bottom) !important; 
 }
 
 /* 브라우저 테스트용 입력창 영역 */
@@ -135,6 +135,7 @@ left: 0;
 box-shadow: none;
 display: none;
 opacity: 0;
+/* [수정] 페이드 전환 제거: 전환 도중 멈춰 키가 안 보이는 현상 방지 */
 }
 .keyboard-frame.active {
 display: block;
@@ -546,7 +547,7 @@ background: #e2e8f0;
 
 <div id="mainBoard" class="keyboard-frame active">
 <div class="grid-container">
-<div class="key red slide-con" data-base="ㅇ" data-left="https://www.youtube.com" data-right="ㅎ" data-down="ㅎ" data-long="1">
+<div class="key red slide-con" data-base="ㅇ" data-left="https://www.youtube.com"  data-right="ㅎ" data-down="ㅎ" data-long="1">
 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#e63935" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle></svg>
 <span class="sub-top">1</span>
 </div>
@@ -559,7 +560,7 @@ background: #e2e8f0;
 <svg width="28" height="20" viewBox="0 0 24 18" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 1H8l-7 8 7 8h13a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2z"></path><line x1="18" y1="5" x2="10" y2="13"></line><line x1="10" y1="5" x2="18" y2="13"></line></svg>
 </div>
 <div class="key orange slide-con" data-base="ㄴ" data-left="https://www.naver.com" data-right="ㄹ" data-down="ㄹ" data-long="4">ㄴ<span class="sub-top">4</span></div>
-<div class="key slide-con" data-base="ㄷ" data-left="https://www.daum.net" data-up="ㄸ" data-right="ㅌ" data-long="5">ㄷ<span class="sub-top">5</span></div>
+<div class="key slide-con" data-base="ㄷ" data-left="https://www.daum.net"  data-up="ㄸ" data-right="ㅌ" data-long="5">ㄷ<span class="sub-top">5</span></div>
 <div class="key" id="slideKey" data-long="6">
 <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 <circle cx="18" cy="18" r="2.2" fill="#e63935"></circle>
@@ -657,7 +658,7 @@ background: #e2e8f0;
 <div class="eng-key" style="visibility:hidden; background:transparent; box-shadow:none;"></div>
 <div class="eng-key func" id="shiftBtn" style="grid-column: span 1; font-size:20px;">⇧</div>
 <div class="eng-key eng-long" data-char="z" data-long="'"><span class="eng-sub">'</span><span class="key-text">z</span></div>
-<div class="eng-key eng-long" data-char="x" data-long='"'><span class="eng-sub">"</span><span class="key-text">x</span></div>
+<div class="eng-key eng-long" data-char="x" data-long='"''><span class="eng-sub">"</span><span class="key-text">x</span></div>
 <div class="eng-key eng-long" data-char="c" data-long="~"><span class="eng-sub">~</span><span class="key-text">c</span></div>
 <div class="eng-key eng-long" data-char="v" data-long="`"><span class="eng-sub">`</span><span class="key-text">v</span></div>
 <div class="eng-key eng-long" data-char="b" data-long="'"><span class="eng-sub">'</span><span class="key-text">b</span></div>
@@ -690,6 +691,7 @@ background: #e2e8f0;
 <div class="sym-key" onclick="appendSpecial('0')">0</div>
 <div class="sym-key" onclick="appendSpecial('~')">~</div>
 <div class="sym-key" onclick="appendSpecial('\'')">'</div>
+
 <div class="sym-key" onclick='appendSpecial("\"")'>"</div>
 <div class="sym-key" onclick="appendSpecial('.')">.</div>
 <div class="sym-key" onclick="appendSpecial(':')">:</div>
@@ -856,6 +858,7 @@ background: #e2e8f0;
 <div id="installedAppsList" style="overflow-y:auto; max-height:70vh; flex:1;-webkit-overflow-scrolling:touch;"></div>
 </div></div>
 
+<!-- URL/상용구 설정 모달 (삭제 버튼 포함) -->
 <div id="slotModal" class="modal-overlay">
 <div class="modal-box">
 <div class="modal-header">
@@ -905,7 +908,7 @@ background: #e2e8f0;
 <div id="clipboardModal" class="modal-overlay">
 <div class="modal-box">
 <div class="modal-header">
-<span>복사후 클립보드 열어야 저장됨</span>
+<span>복사후 클립보드 열어야 저장됨  </span>
 <span class="modal-close" onclick="closeClipboardModal()">×</span>
 </div>
 <div class="clipboard-list" id="clipboardListContainer"></div>
@@ -953,7 +956,7 @@ background: #e2e8f0;
 <div id="addHanjaModal" class="modal-overlay">
 <div class="modal-box">
 <div class="modal-header">
-<span>사용자 한문 추가</span>
+
 <span class="modal-close" onclick="closeAddHanjaModal()">×</span>
 </div>
 <div style="font-size:12px; color:#666; margin-bottom:8px;" id="addHanjaTargetDesc"></div>
@@ -970,11 +973,11 @@ background: #e2e8f0;
 let activeTestInput = document.getElementById('testInput');
 
 document.querySelectorAll('#testInput, #testTextarea').forEach(el => {
-    el.addEventListener('focus', () => {
+    el.addEventListener('focus', (e) => {
         activeTestInput = el;
     });
 
-    el.addEventListener('click', () => {
+    el.addEventListener('click', (e) => {
         activeTestInput = el;
         let utf16Pos = el.selectionStart || 0;
         let fullStr = el.value || '';
@@ -985,7 +988,7 @@ document.querySelectorAll('#testInput, #testTextarea').forEach(el => {
         updateScreen();
     });
 
-    el.addEventListener('input', () => {
+    el.addEventListener('input', (e) => {
         if (activeTestInput === el) {
             let utf16Pos = el.selectionStart || 0;
             let fullStr = el.value || '';
@@ -1027,58 +1030,18 @@ const hanjaModalTitle = document.getElementById('hanjaModalTitle');
 const addHanjaTargetDesc = document.getElementById('addHanjaTargetDesc');
 const toastMessage = document.getElementById('toastMessage');
 
-function syncCursorFromScreenSelection() {
-    hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-    lastSlideDir = '';
-
-    const sel = window.getSelection ? window.getSelection() : null;
-    if (!sel || sel.rangeCount === 0) return;
-
-    const range = sel.getRangeAt(0);
-    if (!screenDiv.contains(range.startContainer)) return;
-
-    const beforeSpan = screenTextWrap.querySelector('.text-before');
-    const currentSpan = screenTextWrap.querySelector('.text-current');
-    const afterSpan = screenTextWrap.querySelector('.text-after');
-
-    const beforeLen = beforeSpan ? Array.from(beforeSpan.textContent || '').length : 0;
-    const currentLen = currentSpan ? Array.from(currentSpan.textContent || '').length : 0;
-
-    if (beforeSpan && beforeSpan.contains(range.startContainer)) {
-        const prefixRange = document.createRange();
-        prefixRange.setStart(beforeSpan, 0);
-        prefixRange.setEnd(range.startContainer, range.startOffset);
-        cursorPos = Math.min(beforeLen, Array.from(prefixRange.toString()).length);
-    } else if (currentSpan && currentSpan.contains(range.startContainer)) {
-        const prefixRange = document.createRange();
-        prefixRange.setStart(currentSpan, 0);
-        prefixRange.setEnd(range.startContainer, range.startOffset);
-        const offsetInCurrent = Math.min(currentLen, Array.from(prefixRange.toString()).length);
-        cursorPos = beforeLen + offsetInCurrent;
-    } else if (afterSpan && afterSpan.contains(range.startContainer)) {
-        const prefixRange = document.createRange();
-        prefixRange.setStart(afterSpan, 0);
-        prefixRange.setEnd(range.startContainer, range.startOffset);
-        const offsetInAfter = Math.min(Array.from(afterSpan.textContent || '').length, Array.from(prefixRange.toString()).length);
-        cursorPos = beforeLen + currentLen + offsetInAfter;
-    }
-    updateScreen();
-}
-
-screenDiv.addEventListener('click', () => {
-    setTimeout(syncCursorFromScreenSelection, 0);
-});
-
+// 💡 자판이 다시 열릴 때 열려있던 팝업/창을 모두 닫고 본자판으로 초기화하는 함수 추가
+// [추가] 클립보드 붙여넣기 작업 번호: 번호가 바뀌면 남은 붙여넣기가 멈춤
 let pasteJobId = 0;
 function cancelPasteJob() { pasteJobId++; }
 
+// [추가] 남아 있는 반복/길게누르기 타이머 정리
 function clearTouchTimers() {
     try {
         if (bsTimer) { clearInterval(bsTimer); clearTimeout(bsTimer); bsTimer = null; }
         if (cbTimer) { clearTimeout(cbTimer); cbTimer = null; }
         if (topTimer) { clearTimeout(topTimer); topTimer = null; }
         if (symTimer) { clearTimeout(symTimer); symTimer = null; }
-        if (externalComposeTimer) { clearTimeout(externalComposeTimer); externalComposeTimer = null; }
     } catch (e) {}
 }
 document.addEventListener('visibilitychange', function() {
@@ -1087,7 +1050,7 @@ document.addEventListener('visibilitychange', function() {
 
 window.resetKeyboardState = function() {
     clearTouchTimers();
-    cancelPasteJob();
+    cancelPasteJob(); // [추가] 입력창이 바뀌면 남은 붙여넣기 중단
     document.querySelectorAll('.modal-overlay').forEach(modal => {
         modal.style.display = 'none';
     });
@@ -1103,24 +1066,13 @@ window.resetToMainBoard = function() {
 window.resetKeyboardBuffer = resetKeyboardBuffer;
 
 function resetKeyboardBuffer() {
-    cancelPasteJob();
-    if (externalComposeTimer) {
-        clearTimeout(externalComposeTimer);
-        externalComposeTimer = null;
-    }
+    cancelPasteJob(); // [추가] 입력창이 바뀌면 남은 붙여넣기 중단
     committedText = '';
     cursorPos = 0;
     hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-    lastSlideDir = '';
-    externalFinalCandidate = null;
-    externalCursorInsertMode = false;
     if (typeof updateScreen === 'function') {
         updateScreen();
     }
-}
-
-function isActivelyComposingHangul() {
-    return hangulBuffer.cho !== -1 || hangulBuffer.jung !== -1 || hangulBuffer.jong !== -1;
 }
 
 window.setNativeCursorPosition = function(start, end) {
@@ -1138,25 +1090,18 @@ window.setNativeCursorPosition = function(start, end) {
 };
 
 window.syncNativeText = function(before, after) {
+    renderVersion++;
     before = (before == null) ? '' : String(before);
     after = (after == null) ? '' : String(after);
 
-    const now = Date.now();
-    const isExtendEcho = now < extendSyncGuardUntil;
-    if (isExtendEcho) {
-        return;
-    }
+    const isExtendEcho = Date.now() < extendSyncGuardUntil;
 
-    const nextCharPos = Array.from(before).length;
-    if (isActivelyComposingHangul() && nextCharPos < cursorPos) {
-        return;
-    }
-
-    renderVersion++;
     committedText = before + after;
-    cursorPos = nextCharPos;
-    hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-    lastSlideDir = '';
+    cursorPos = Array.from(before).length;
+    if (!isExtendEcho) {
+        hangulBuffer = { cho: -1, jung: -1, jong: -1 };
+        lastSlideDir = '';
+    }
 };
 
 window.syncNativeTextAfterDelete = function(before, after, mode) {
@@ -1340,20 +1285,12 @@ let externalFinalCandidate = null;
 let externalComposeTimer = null;
 let extendSyncGuardUntil = 0;
 window.beginExternalCursorInsert = function() {
-    if (externalComposeTimer) {
-        clearTimeout(externalComposeTimer);
-        externalComposeTimer = null;
-    }
     externalCursorInsertMode = true;
     externalFinalCandidate = null;
 };
 
 window.finishExternalInsert = function(fullText, utf16Cursor) {
     try {
-        if (externalComposeTimer) {
-            clearTimeout(externalComposeTimer);
-            externalComposeTimer = null;
-        }
         fullText = (fullText == null) ? '' : String(fullText);
         let pos = Number(utf16Cursor);
         if (!Number.isFinite(pos)) pos = fullText.length;
@@ -1363,9 +1300,11 @@ window.finishExternalInsert = function(fullText, utf16Cursor) {
         committedText = fullText;
         cursorPos = Array.from(left).length;
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
+        externalFinalCandidate = {
+            baseChar: (pos > 0 ? Array.from(fullText.substring(0, pos)).slice(-1)[0] : ''),
+            start: Math.max(0, cursorPos - 1)
+        };
         lastSlideDir = '';
-        externalFinalCandidate = null;
-        externalCursorInsertMode = false;
         renderVersion++;
         renderRequested = false;
 
@@ -1400,10 +1339,6 @@ function finalizeExternalComposedSyllable(text) {
     if (!externalCursorInsertMode || !text) return;
 
     try {
-        if (externalComposeTimer) {
-            clearTimeout(externalComposeTimer);
-            externalComposeTimer = null;
-        }
         const chars = Array.from(committedText);
         const at = Math.max(0, Math.min(cursorPos, chars.length));
 
@@ -1412,7 +1347,11 @@ function finalizeExternalComposedSyllable(text) {
         cursorPos = at + 1;
 
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-        externalFinalCandidate = null;
+        externalFinalCandidate = {
+            baseChar: text,
+            originalChar: text,
+            start: at
+        };
         lastSlideDir = '';
         externalCursorInsertMode = false;
         renderVersion++;
@@ -1432,10 +1371,10 @@ function updateScreen() {
         let beforeCursor = chars.slice(0, cursorPos).join('');
         let afterCursor = chars.slice(cursorPos).join('');
 
-        screenTextWrap.innerHTML =
-            '<span class="text-before">' + escapeHtml(beforeCursor) + '</span>' +
-            '<span class="text-current">' + escapeHtml(currentAssembled) + '</span>' +
-            '<span class="cursor-bar"></span>' +
+        screenTextWrap.innerHTML = 
+            '<span class="text-before">' + escapeHtml(beforeCursor) + '</span>' + 
+            '<span class="text-current">' + escapeHtml(currentAssembled) + '</span>' + 
+            '<span class="cursor-bar"></span>' + 
             '<span class="text-after">' + escapeHtml(afterCursor) + '</span>';
 
         void screenTextWrap.offsetWidth;
@@ -1474,6 +1413,7 @@ function updateScreen() {
                 }
 
                 if (isCompleteHangulSyllable) {
+
                     const code = currentAssembled.charCodeAt(0);
                     const offset = code - 0xAC00;
                     const jungIndex = Math.floor((offset % (21 * 28)) / 28);
@@ -1505,7 +1445,7 @@ function updateScreen() {
         }
         renderRequested = false;
       } catch (e) {
-        renderRequested = false;
+        renderRequested = false; // [추가] 예외가 나도 갱신이 멈추지 않게
       }
     });
 }
@@ -1642,7 +1582,7 @@ if (externalFinalCandidate) {
                 committedText = chars.join('');
                 if (window.AndroidBridge && window.AndroidBridge.extendExternalSyllable) {
                     extendSyncGuardUntil = Date.now() + 300;
-                    window.AndroidBridge.extendExternalSyllable(extended);
+                        window.AndroidBridge.extendExternalSyllable(extended);
                 }
                 externalFinalCandidate = {
                     baseChar: extended,
@@ -1801,8 +1741,6 @@ function backspaceHangul() {
     if (window.AndroidBridge && window.AndroidBridge.deleteText) {
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
         lastSlideDir = '';
-        externalFinalCandidate = null;
-        externalCursorInsertMode = false;
         window.AndroidBridge.deleteText();
         return;
     }
@@ -1828,8 +1766,6 @@ function backspaceHangul() {
         cursorPos--;
     }
     lastSlideDir = '';
-    externalFinalCandidate = null;
-    externalCursorInsertMode = false;
     updateScreen();
 }
 
@@ -1911,6 +1847,10 @@ if (diffX < -30 && Math.abs(diffX) > Math.abs(diffY)) {
 
         committedText = '';
         cursorPos = 0;
+        hangulBuffer = { cho: -1, jung: -1, jong: -1 };
+        lastSlideDir = '';
+        externalFinalCandidate = null;
+        externalCursorInsertMode = false;
         renderVersion++;
         renderRequested = false;
         updateScreen();
@@ -1930,7 +1870,7 @@ if (diffX > 30 && Math.abs(diffX) > Math.abs(diffY)) {
         let charArray = Array.from(fullStr);
         let leftChars = charArray.slice(0, cursorPos);
         let rightChars = charArray.slice(cursorPos);
-
+        
         let leftStr = leftChars.join('');
         let rightStr = rightChars.join('');
         let rightUtf16Len = rightStr.length;
@@ -1974,33 +1914,54 @@ bsHasSwiped = false;
 
 function appendSpecial(char) {
 if (!char) return;
-commitCurrent();
-hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-lastSlideDir = '';
-externalFinalCandidate = null;
 
+if (char === '\n') {
+    if (externalComposeTimer) {
+        clearTimeout(externalComposeTimer);
+        externalComposeTimer = null;
+    }
+    externalCursorInsertMode = false;
+    externalFinalCandidate = null;
+    hangulBuffer = { cho: -1, jung: -1, jong: -1 };
+}
+
+commitCurrent();
+lastSlideDir = '';
 let chars = Array.from(committedText);
-let insertAt = Math.max(0, Math.min(cursorPos, chars.length));
-chars.splice(insertAt, 0, char);
+chars.splice(cursorPos, 0, char);
 committedText = chars.join('');
-cursorPos = insertAt + getCharLen(char);
+cursorPos += getCharLen(char);
+updateScreen();
 
 if (window.AndroidBridge && window.AndroidBridge.commitText) {
     window.AndroidBridge.commitText(char);
 }
-renderVersion++;
-updateScreen();
 }
 
-document.querySelectorAll('.space-key-common').forEach(btn => {
-    btn.addEventListener('touchend', (e) => {
-        e.preventDefault();
-        appendSpecial(' ');
-    });
-    btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        appendSpecial(' ');
-    });
+document.querySelectorAll('.space-key-common, div.eng-key:not([data-char]), .sym-key').forEach(btn => {
+    if (btn.textContent.trim().toLowerCase() === 'space') {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            appendSpecial(' ');
+        });
+        btn.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            appendSpecial(' ');
+        });
+    }
+});
+
+document.querySelectorAll('.eng-key, .sym-key').forEach(el => {
+    if (el.textContent.trim() === 'space') {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            appendSpecial(' ');
+        });
+        el.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            appendSpecial(' ');
+        });
+    }
 });
 
 document.querySelectorAll('.enter-btn').forEach(btn => {
@@ -2067,7 +2028,7 @@ let isLong = false;
 let newKey = key.cloneNode(true);
 key.parentNode.replaceChild(newKey, key);
 
-newKey.addEventListener('touchstart', () => {
+newKey.addEventListener('touchstart', (e) => {
 isLong = false;
 timer = setTimeout(() => {
 isLong = true;
@@ -2107,7 +2068,7 @@ let timer = null;
 let isLong = false;
 let char = key.getAttribute('data-char');
 let longChar = key.getAttribute('data-long');
-key.addEventListener('touchstart', () => {
+key.addEventListener('touchstart', (e) => {
 isLong = false;
 timer = setTimeout(() => {
 isLong = true;
@@ -2115,7 +2076,7 @@ appendSpecial(longChar);
 if (navigator.vibrate) navigator.vibrate(40);
 }, 500);
 }, { passive: true });
-key.addEventListener('touchend', () => {
+key.addEventListener('touchend', (e) => {
 if (timer) { clearTimeout(timer); timer = null; }
 if (!isLong) {
 let outputChar = isShiftActive ? char.toUpperCase() : char;
@@ -2141,7 +2102,7 @@ function setupLongPressKey(keyElement, onShortAction) {
 let timer = null;
 let isLongPressed = false;
 let longChar = keyElement.getAttribute('data-long');
-keyElement.addEventListener('touchstart', () => {
+keyElement.addEventListener('touchstart', (e) => {
 isLongPressed = false;
 if (!longChar) return;
 timer = setTimeout(() => {
@@ -2160,11 +2121,12 @@ isLongPressed = false;
 });
 }
 
-let iStartX = 0, iStartY = 0;
+let iStartX = 0, iStartY = 0, iTouchTime = 0;
 iKey.addEventListener('touchstart', (e) => {
 if (e.touches.length > 0) {
 iStartX = e.changedTouches[0].clientX;
 iStartY = e.changedTouches[0].clientY;
+iTouchTime = Date.now();
 }
 }, { passive: true });
 
@@ -2406,7 +2368,7 @@ history.forEach((text, index) => {
     let div = document.createElement('div');
     div.className = 'clipboard-item';
     div.textContent = text;
-
+    
     div.onclick = (e) => {
         if (e.target.classList.contains('clip-delete-btn')) return;
         closeClipboardModal();
@@ -2415,7 +2377,7 @@ history.forEach((text, index) => {
         const textChars = Array.from(normalizedText);
         const chunkSize = 200;
         let indexChar = 0;
-        const myPasteJobId = ++pasteJobId;
+        const myPasteJobId = ++pasteJobId; // [추가] 이 붙여넣기의 번호
 
         function insertChunkToEditor(chunk) {
             if (!chunk) return;
@@ -2452,7 +2414,7 @@ history.forEach((text, index) => {
         }
 
         function insertNextChunk() {
-            if (myPasteJobId !== pasteJobId) return;
+            if (myPasteJobId !== pasteJobId) return; // [추가] 번호가 바뀌었으면 중단
             if (indexChar < textChars.length) {
                 const chunk = textChars.slice(indexChar, indexChar + chunkSize).join('');
                 indexChar += chunkSize;
@@ -2556,7 +2518,7 @@ if (timer) { clearTimeout(timer); timer = null; }
 }
 }, { passive: true });
 
-item.addEventListener('touchend', () => {
+item.addEventListener('touchend', (e) => {
 if (timer) { clearTimeout(timer); timer = null; }
 item.classList.remove('deletable-active');
 if (!isLong && !hasMoved) {
@@ -2612,27 +2574,30 @@ const DEFAULT_HANJA_DICT = {
 '가': [{c:'加', m:'더할 가'}, {c:'家', m:'집 가'}, {c:'歌', m:'노래 가'}, {c:'可', m:'옳을 가'}, {c:'街', m:'거리 가'}, {c:'價', m:'값 가'}],
 '각': [{c:'各', m:'각각 각'}, {c:'角', m:'뿔 각'}, {c:'覺', m:'깨달을 각'}],
 '간': [{c:'間', m:'사이 간'}, {c:'干', m:'방패 간'}, {c:'看', m:'볼 간'}, {c:'肝', m:'간 간'}],
-'갈': [{c:'葛', m:'칡 갈'}],
+  '갈': [{c:'葛', m:'칡  갈'}],
 '감': [{c:'感', m:'느낄 감'}, {c:'甘', m:'달 감'}, {c:'減', m:'덜 감'}],
-'갑': [{c:'甲', m:'갑옷 갑'}],
+  '갑': [{c:'甲', m:'갑옷 갑'}],
 '강': [{c:'江', m:'강 강'}, {c:'强', m:'강할 강'}, {c:'講', m:'강의할 강'}],
 '개': [{c:'開', m:'열 개'}, {c:'個', m:'낱 개'}, {c:'改', m:'고칠 개'}],
-'객': [{c:'客', m:'손님 객'}],
-'갱': [{c:'更', m:'다시 갱'}],
+  '객': [{c:'客', m:'손님 객'}],
+  '갱': [{c:'更', m:'다시 갱'}],
 '거': [{c:'去', m:'갈 거'}, {c:'巨', m:'클 거'}, {c:'車', m:'수레 거'}],
-'건': [{c:'巾', m:'수건 건'}, {c:'乾', m:'하늘 건'}, {c:'建', m:'세울 건'}, {c:'件', m:'물건 건'}, {c:'健', m:'굳셀 건'}],
-'겁': [{c:'怯', m:'겁낼 겁'}],
-'견': [{c:'見', m:'볼 견'}, {c:'犬', m:'개 견'}, {c:'牽', m:'끌 견'}],
-'결': [{c:'結', m:'맺을 결'}, {c:'決', m:'결정할 결'}, {c:'潔', m:'깨끗할 결'}],
+'건': 
+[{c:'巾', m:'수건 건'}, {c:'乾', m:'하늘 건'}, {c:'建', m:'세울 건'}, {c:'件', m:'물건 건'}, {c:'健', m:'굳셀 건'}],
+  '겁': [{c:'怯', m:'겁낼 겁'}],
+  '견': [{c:'見', m:'볼 견'}, {c:'犬', m:'개 견'}, {c:'牽', m:'끌 견'}],
+'결': [{c:'結', m:'맺을 결'}],
 '겸': [{c:'謙', m:'겸손할 겸'}],
-'검': [{c:'劍', m:'칼 검'}, {c:'檢', m:'검사할 검'}],
-'격': [{c:'擊', m:'칠 격'}],
+'결': [{c:'決', m:'결정할 결'}, {c:'結', m:'맺을 결'}, {c:'潔', m:'깨끗할 결'}],
+  '검': [{c:'劍', m:'칼 검'}, {c:'檢', m:'검사할 검'}],
+  '겁': [{c:'怯', m:'겁낼 겁'}],
+  '격': [{c:'擊', m:'칠 격'}],
 '경': [{c:'京', m:'서울 경'}, {c:'景', m:'볕 경'}, {c:'輕', m:'가벼울 경'}, {c:'敬', m:'공경 경'}, {c:'經', m:'경서 경'}],
 '계': [{c:'界', m:'지경 계'}, {c:'計', m:'셀 계'}, {c:'季', m:'계절 계'}, {c:'鷄', m:'닭 계'}],
 '고': [{c:'高', m:'높을 고'}, {c:'古', m:'옛 고'}, {c:'苦', m:'쓸 고'}, {c:'告', m:'고할 고'}],
 '곡': [{c:'曲', m:'굽을 곡'}, {c:'谷', m:'골 곡'}, {c:'穀', m:'곡식 곡'}],
-'곤': [{c:'坤', m:'땅 곤'}],
-'골': [{c:'骨', m:'뼈 골'}],
+  '곤': [{c:'坤', m:'땅 곤'}],
+  '골': [{c:'骨', m:'뼈 골'}],
 '공': [{c:'空', m:'빌 공'}, {c:'工', m:'장인 공'}, {c:'共', m:'함께 공'}, {c:'公', m:'공평할 공'}, {c:'功', m:'공 공'}],
 '과': [{c:'課', m:'공부할 과'}, {c:'果', m:'열매 과'}, {c:'過', m:'지날 과'}, {c:'科', m:'과목 과'}],
 '관': [{c:'觀', m:'볼 관'}, {c:'關', m:'관계할 관'}, {c:'官', m:'벼슬 관'}, {c:'管', m:'대롱 관'}],
@@ -2640,8 +2605,8 @@ const DEFAULT_HANJA_DICT = {
 '교': [{c:'敎', m:'가르칠 교'}, {c:'校', m:'학교 교'}, {c:'交', m:'사귈 교'}, {c:'橋', m:'다리 교'}],
 '구': [{c:'九', m:'아홉 구'}, {c:'口', m:'입 구'}, {c:'求', m:'구할 구'}, {c:'具', m:'갖출 구'}, {c:'舊', m:'옛 구'}, {c:'區', m:'구역 구'}, {c:'句', m:'글귀 구'}, {c:'救', m:'구할 구'}, {c:'球', m:'공 구'}, {c:'久', m:'오래 구'}],
 '국': [{c:'國', m:'나라 국'}, {c:'局', m:'판 국'}, {c:'菊', m:'국화 국'}],
-'군': [{c:'軍', m:'군사 군'}, {c:'郡', m:'고을 군'}, {c:'君', m:'임금 군'}, {c:'群', m:'무리 군'}],
-'궁': [{c:'宮', m:'집 궁'}, {c:'窮', m:'다할 궁'}, {c:'弓', m:'활 궁'}, {c:'穹', m:'굽을 궁'}],
+'군': [{c:'軍', m:'군사 군'}, {c:'郡', m:'고을 군'}, {c:'君', m:'임금 군'},{c:'群', m:'무리 군'}],
+  '궁': [{c:'宮', m:'집 궁'}, {c:'窮', m:'다할 궁'}, {c:'弓', m:'활 궁'},  {c:'穹', m:'굽을 궁'}],
 '권': [{c:'權', m:'권세 권'}, {c:'勸', m:'권할 권'}, {c:'卷', m:'책 권'}],
 '귀': [{c:'貴', m:'귀할 귀'}, {c:'歸', m:'돌아갈 귀'}, {c:'鬼', m:'귀신 귀'}],
 '규': [{c:'規', m:'법 규'}],
@@ -2651,25 +2616,27 @@ const DEFAULT_HANJA_DICT = {
 '금': [{c:'金', m:'쇠 금'}, {c:'今', m:'이제 금'}, {c:'禁', m:'금할 금'}],
 '급': [{c:'級', m:'등급 급'}, {c:'急', m:'급할 급'}],
 '기': [{c:'記', m:'기록할 기'}, {c:'氣', m:'기운 기'}, {c:'己', m:'몸 기'}, {c:'基', m:'터 기'}, {c:'期', m:'기약할 기'}, {c:'技', m:'재주 기'}, {c:'機', m:'기계 기'}, {c:'器', m:'그릇 기'}, {c:'旗', m:'깃발 기'}, {c:'奇', m:'기이할 기'}, {c:'騎', m:'말탈 기'}, {c:'欺', m:'속일 기'}],
-'길': [{c:'吉', m:'길할 길'}],
+  '길': [{c:'吉', m:'길할 길'}],
 '김': [{c:'金', m:'성 김'}],
 '나': [{c:'那', m:'어찌 나'}],
 '낙': [{c:'樂', m:'즐거울 낙'}, {c:'落', m:'떨어질 낙'}],
 '난': [{c:'難', m:'어려울 난'}, {c:'暖', m:'따뜻할 난'}],
 '남': [{c:'南', m:'남녘 남'}, {c:'男', m:'사내 남'}],
-'납': [{c:'納', m:'들일 납'}],
+  '납': [{c:'納', m:'들일 납'}],
 '내': [{c:'內', m:'안 내'}, {c:'來', m:'올 내'}, {c:'乃', m:'이에 내'}],
 '녀': [{c:'女', m:'계집 녀'}],
 '년': [{c:'年', m:'해 년'}],
-'노': [{c:'勞', m:'힘쓸 노'}, {c:'老', m:'늙을 노'}, {c:'怒', m:'성낼 노'}, {c:'盧', m:'성씨 노'}, {c:'努', m:'힘쓸 노'}, {c:'奴', m:'노예 노'}, {c:'櫓', m:'노 노'}],
-'녹': [{c:'綠', m:'푸를 녹'}, {c:'錄', m:'기록할 록'}, {c:'鹿', m:'사슴 녹'}],
+'노': [{c:' 勞', m:'힘쓸 노'}, {c:'老', m:'늙을 노'}, {c:'怒', m:'성낼 노'},  {c:'盧', m:'성씨 노'}, {c:'努', m:'힘쓸 노'},
+{c:'奴', m:'노예 노'}, {c:'櫓', m:'노 노'}],
+  '녹': [{c:' 綠', m:'푸를 녹'}, {c:'錄', m:'기록할 록'}, {c:'鹿', m:'사슴 녹'}], 
 '농': [{c:'農', m:'농사 농'}, {c:'濃', m:'짙을 농'}],
-'뇨': [{c:'尿', m:'오줌 뇨'}],
-'누': [{c:'漏', m:'샐 누'}],
+  '뇨': 
+  [{c:'尿', m:'오줌 뇨'}],
+  '누': [{c:'漏', m:'샐 누'}],
 '능': [{c:'能', m:'능할 능'}],
 '니': [{c:'尼', m:'여승 니'}, {c:'你', m:'너 니'}],
 '다': [{c:'多', m:'많을 다'}, {c:'茶', m:'차 다'}],
-'단': [{c:'團', m:'둥글 단'}, {c:'短', m:'짧을 단'}, {c:'單', m:'홑 단'}, {c:'段', m:'층계 단'}, {c:'丹', m:'붉을 단'}, {c:'但', m:'다만 단'}, {c:'壇', m:'단 단'}, {c:'斷', m:'끊을 단'}, {c:'旦', m:'아침 단'}, {c:'檀', m:'박달나무 단'}, {c:'端', m:'끝 단'}],
+'단': [{c:'團', m:'둥글 단'}, {c:'短', m:'짧을 단'}, {c:'單', m:'홑 단'}, {c:'段', m:'층계 단'}, {c:'丹', m:'붉을 단'}, {c:'但', m:'다만 단'}, {c:'壇', m:'단 단 '}, {c:'斷', m:'끊을 단'}, {c:'旦', m:'아침 단'}, {c:'檀', m:'박달나무 단'}, {c:'端', m:'끝 단'}],
 '달': [{c:'達', m:'통달할 달'}],
 '담': [{c:'談', m:'말씀 담'}, {c:'膽', m:'쓸개 담'}, {c:'淡', m:'묽을 담'}],
 '당': [{c:'當', m:'마땅 당'}, {c:'堂', m:'집 당'}, {c:'黨', m:'무리 당'}, {c:'糖', m:'엿 당'}, {c:'唐', m:'당나라 당'}],
@@ -2677,18 +2644,18 @@ const DEFAULT_HANJA_DICT = {
 '덕': [{c:'德', m:'덕 덕'}],
 '도': [{c:'道', m:'길 도'}, {c:'圖', m:'그림 도'}, {c:'度', m:'법도 도'}, {c:'都', m:'도읍 도'}, {c:'到', m:'이를 도'}, {c:'島', m:'섬 도'}, {c:'刀', m:'칼 도'}, {c:'導', m:'이끌 도'}, {c:'盜', m:'훔칠 도'}],
 '독': [{c:'讀', m:'읽을 독'}, {c:'獨', m:'홀로 독'}, {c:'毒', m:'독 독'}],
-'돈': [{c:'敦', m:'돈독할 돈'}],
+  '돈': [{c:'敦', m:'돈독할 돈'}],
 '동': [{c:'東', m:'동녘 동'}, {c:'同', m:'한가지 동'}, {c:'動', m:'움직일 동'}, {c:'洞', m:'고을 동'}, {c:'冬', m:'겨울 동'}, {c:'童', m:'아이 동'}, {c:'瞳', m:'눈동자 동'}, {c:'銅', m:'구리 동'}],
 '두': [{c:'頭', m:'머리 두'}, {c:'豆', m:'콩 두'}, {c:'斗', m:'말 두'}],
-'둔': [{c:'屯', m:'진칠 둔'}, {c:'鈍', m:'둔할 둔'}, {c:'遁', m:'숨을 둔'}],
+  '둔': [{c:'屯', m:'진칠 둔'}, {c:'鈍', m:'둔할 둔'}, {c:'遁', m:'숨을 둔'}],
 '등': [{c:'等', m:'무리 등'}, {c:'登', m:'오를 등'}, {c:'燈', m:'등 등'}],
 '라': [{c:'羅', m:'벌릴 라'}, {c:'裸', m:'벗을 라'}, {c:'螺', m:'소라 라'}],
 '락': [{c:'樂', m:'즐거울 낙'}, {c:'落', m:'떨어질 낙'}, {c:'絡', m:'이을 락'}],
-'란': [{c:'卵', m:'알 란'}, {c:'亂', m:'어지러울 란'}, {c:'蘭', m:'난초 란'}, {c:'丹', m:'붉을 란'}],
+'란': [{c:'卵', m:'알 란'}, {c:'亂', m:'어지러울 란'}, {c:'蘭', m:'난초 란'}, {c:'卵', m:'알 란'}, {c:'丹', m:'붉을 란'}],
 '람': [{c:'覽', m:'볼 람'}],
 '랑': [{c:'郞', m:'사내 랑'}, {c:'娘', m:'아가씨 랑'}, {c:'朗', m:'밝을 랑'}, {c:'浪', m:'물결 랑'}, {c:'狼', m:'이리 랑'}],
 '래': [{c:'來', m:'올 래'}],
-'량': [{c:'量', m:'헤아릴 량'}, {c:'良', m:'어질 량'}, {c:'兩', m:'두 량'}, {c:'梁', m:'다리 량'}, {c:'糧', m:'양식 량'}, {c:'亮', m:'밝을 량'}],
+'량': [{c:'量', m:'헤아릴 량'}, {c:'良', m:'어질 량'}, {c:'兩', m:'두 량'}, {c:'梁', m:'다리 량'}, {c:'糧', m:'양식 량'}, {c:'良', m:'어질 량'}, {c:'亮', m:'밝을 량'}],
 '려': [{c:'麗', m:'고울 려'}, {c:'旅', m:'나그네 려'}, {c:'慮', m:'생각 려'}, {c:'呂', m:'음률 려'}],
 '력': [{c:'力', m:'힘 력'}, {c:'歷', m:'지날 력'}, {c:'曆', m:'책력 력'}],
 '련': [{c:'練', m:'익힐 련'}, {c:'連', m:'잇닿을 련'}, {c:'鍊', m:'불릴 련'}, {c:'戀', m:'그리워할 련'}, {c:'蓮', m:'연꽃 련'}, {c:'聯', m:'이을 련'}],
@@ -2714,11 +2681,13 @@ const DEFAULT_HANJA_DICT = {
 '맥': [{c:'脈', m:'줄기 맥'}, {c:'麥', m:'보리 맥'}],
 '면': [{c:'面', m:'낯 면'}, {c:'眠', m:'잠잘 면'}, {c:'免', m:'면할 면'}, {c:'麵', m:'밀가루 면'}, {c:'勉', m:'힘쓸 면'}, {c:'綿', m:'솜 면'}],
 '멸': [{c:'滅', m:'멸할 멸'}],
-'명': [{c:'名', m:'이름 명'}, {c:'命', m:'목숨 명'}, {c:'明', m:'밝을 명'}, {c:'冥', m:'어두울 명'}, {c:'鳴', m:'울 명'}, {c:'銘', m:'새길 명'}],
+'명': [{c:'名', m:'이름 명'}, {c:'命', m:'목숨 명'}, {c:'明', m:'밝을 명'}, {c:'冥', m:'어두울 명'}, {c:'鳴', m:'울 명'},
+{c:'銘', m:'새길 명'}],
 '모': [{c:'母', m:'어미 모'}, {c:'毛', m:'터럭 모'}, {c:'模', m:'본뜰 모'}, {c:'謀', m:'꾀 모'}, {c:'貌', m:'얼굴 모'}, {c:'慕', m:'그리워할 모'}, {c:'募', m:'모을 모'}, {c:'某', m:'아무 모'}, {c:'矛', m:'창 모'}, {c:'侮', m:'업신여길 모'}],
+
 '목': [{c:'木', m:'나무 목'}, {c:'目', m:'눈 목'}, {c:'牧', m:'칠 목'}, {c:'睦', m:'화목 목'}],
 '몰': [{c:'沒', m:'빠질 몰'}, {c:'歿', m:'죽을 몰'}],
-'묘': [{c:'妙', m:'묘할 묘'}, {c:'墓', m:'무덤 묘'}, {c:'卯', m:'토끼 묘'}, {c:'苗', m:'모 묘'}, {c:'猫', m:'고양이 묘'}, {c:'廟', m:'사당 묘'}],
+'묘': [{c:'妙', m:'묘할 묘'}, {c:'墓', m:'무덤 묘'}, {c:'卯', m:'토끼 묘'}, {c:'苗', m:'모 묘'}, {c:'猫', m:'고양이 묘'},  {c:'廟', m:'사당 묘'}],
 '무': [{c:'無', m:'없을 무'}, {c:'武', m:'굳셀 무'}, {c:'務', m:'힘쓸 무'}, {c:'舞', m:'춤출 무'}, {c:'戊', m:'천간 무'}, {c:'霧', m:'안개 무'}],
 '문': [{c:'文', m:'글월 문'}, {c:'門', m:'문 문'}, {c:'問', m:'물을 문'}, {c:'聞', m:'들을 문'}],
 '물': [{c:'物', m:'만물 물'}],
@@ -2729,56 +2698,64 @@ const DEFAULT_HANJA_DICT = {
 '반': [{c:'反', m:'돌이킬 반'}, {c:'半', m:'반 반'}, {c:'班', m:'나눌 반'}, {c:'飯', m:'밥 반'}, {c:'般', m:'일반 반'}, {c:'伴', m:'짝 반'}, {c:'叛', m:'배반할 반'}, {c:'返', m:'돌아올 반'}],
 '발': [{c:'發', m:'필 발'}, {c:'跋', m:'밟을 발'}],
 '방': [{c:'方', m:'모 방'}, {c:'房', m:'방 방'}, {c:'放', m:'놓을 방'}, {c:'訪', m:'찾을 방'}, {c:'榜', m:'벽보 방'}, {c:'防', m:'막을 방'}],
-'배': [{c:'拜', m:'절 배'}, {c:'杯', m:'잔 배'}, {c:'倍', m:'곱 배'}, {c:'背', m:'등 배'}, {c:'配', m:'짝 배'}, {c:'培', m:'복돋울 배'}, {c:'俳', m:'광대 배'}, {c:'賠', m:'배상 배'}],
+'배': [{c:'拜', m:'절 배'}, {c:'杯', m:'잔 배'}, {c:'倍', m:'곱 배'}, {c:'背', m:'등 배'}, {c:'配', m:'짝 배'}, {c:'培', m:'복돋울 배'}, {c:'俳', m:'광대 배'},{c:'賠', m:'배상 배'}],
 '백': [{c:'白', m:'흰 백'}, {c:'百', m:'일백 백'}, {c:'伯', m:'맏 백'}],
-'번': [{c:'番', m:'차례 번'}, {c:'煩', m:'괴로울 번'}, {c:'繁', m:'많을 번'}, {c:'飜', m:'번역 번'}],
+'번': [{c:'番', m:'차례 번'}, {c:'煩', m:'괴로울 번'}, {c:'繁', m:'많을 번'}, 
+{c:'飜', m:'번역 번'}],
 '벌': [{c:'罰', m:'벌할 벌'}, {c:'伐', m:'칠 벌'}, {c:'閥', m:'문벌 벌'}],
 '법': [{c:'法', m:'법 법'}],
-'변': [{c:'變', m:'변할 변'}, {c:'邊', m:'가 변'}, {c:'便', m:'똥오줌 변'}, {c:'辨', m:'분별 변'}, {c:'辯', m:'말잘할 변'}, {c:'卞', m:'조급할 변'}],
+'변': [{c:'變', m:'변할 변'}, {c:'邊', m:'가 변'}, {c:'便', m:'똥오줌 변'}, {c:'辨', m:'분별 변'}, {c:'邊', m:'가 변'}, {c:'辯', m:'말잘할 변'}, {c:'卞', m:'조급할 변'}],
 '별': [{c:'別', m:'다를 별'}],
 '병': [{c:'病', m:'병 병'}, {c:'兵', m:'군사 병'}, {c:'甁', m:'병 병'}, {c:'丙', m:'남녘 병'}, {c:'餠', m:'떡 병'}],
 '보': [{c:'保', m:'지킬 보'}, {c:'報', m:'갚을 보'}, {c:'步', m:'걸음 보'}, {c:'寶', m:'보배 보'}, {c:'輔', m:'도울 보'}, {c:'補', m:'도울 보'}, {c:'普', m:'넓을 보'}, {c:'譜', m:'계보 보'}, {c:'洑', m:'보 보'}, {c:'褓', m:'보자기 보'}],
-'복': [{c:'福', m:'복 복'}, {c:'復', m:'회복할 복'}, {c:'卜', m:'점칠 복'}, {c:'服', m:'옷 복'}, {c:'複', m:'겹칠 복'}, {c:'伏', m:'업드릴 복'}],
+'복': [{c:'福', m:'복 복'}, {c:'復', m:'회복할 복'},{c:'卜', m:'점칠 복'}, {c:'服', m:'옷 복'}, {c:'復', m:'회복할 복'}, {c:'複', m:'겹칠 복'},{c:'伏', m:'업드릴 복'}],
 '본': [{c:'本', m:'근본 본'}],
 '봉': [{c:'逢', m:'만날 봉'}, {c:'峰', m:'봉우리 봉'}, {c:'鳳', m:'봉황 봉'}, {c:'封', m:'봉할 봉'}, {c:'奉', m:'받들 봉'}, {c:'棒', m:'맏대 봉'}],
-'부': [{c:'父', m:'아비 부'}, {c:'夫', m:'지아비 부'}, {c:'符', m:'부호 부'}, {c:'富', m:'부유할 부'}, {c:'部', m:'떼 부'}, {c:'婦', m:'며느리 부'}, {c:'副', m:'버금 부'}, {c:'付', m:'줄 부'}, {c:'浮', m:'뜰 부'}, {c:'負', m:'질 부'}, {c:'釜', m:'가마 부'}],
+'부': [{c:'父', m:'아비 부'}, {c:'夫', m:'지아비 부'}, {c:'符', m:'부호 부'},{c:'富', m:'부유할 부'}, {c:'部', m:'떼 부'}, {c:'婦', m:'며느리 부'}, {c:'副', m:'버금 부'}, {c:'付', m:'줄 부'}, {c:'浮', m:'뜰 부'}, {c:'負', m:'질 부'}, {c:'釜', m:'가마 부'}],
 '북': [{c:'北', m:'북녘 북'}],
 '분': [{c:'分', m:'나눌 분'}, {c:'粉', m:'가루 분'}, {c:'憤', m:'분할 분'}, {c:'噴', m:'뿜울 분'}, {c:'焚', m:'불사를 분'}, {c:'墳', m:'무덤 분'}, {c:'紛', m:'어지러울 분'}, {c:'扮', m:'분장할 분'}, {c:'糞', m:'똥 분'}, {c:'奔', m:'달릴 분'}],
 '불': [{c:'不', m:'아닐 불'}, {c:'佛', m:'부처 불'}, {c:'弗', m:'아니 불'}],
-'비': [{c:'飛', m:'날 비'}, {c:'非', m:'아닐 비'}, {c:'悲', m:'슬플 비'}, {c:'費', m:'쓸 비'}, {c:'比', m:'견줄 비'}, {c:'備', m:'갖출 비'}, {c:'碑', m:'비석 비'}, {c:'妃', m:'왕비 비'}, {c:'卑', m:'낮을 비'}],
-'빈': [{c:'貧', m:'가난할 빈'}, {c:'賓', m:'손님 빈'}, {c:'頻', m:'자주 빈'}, {c:'嬪', m:'아내 빈'}, {c:'濱', m:'물가 빈'}, {c:'彬', m:'빛날 빈'}],
+'비': [{c:'飛', m:'날 비'}, {c:'非', m:'아닐 비'}, {c:'悲', m:'슬플 비'}, {c:'費', m:'쓸 비'}, {c:'比', m:'견줄 비'}, {c:'備', m:'갖출 비'}, {c:'碑', m:'비석 비'}, {c:'妃', m:'왕비 비'}, {c:'卑', m:'낮을 비'}, {c:'費', m:'쓸 비'}],
+'빈': [{c:'貧', m:'가난할 빈'}, {c:'賓', m:'손님 빈'}, {c:'頻', m:'자주 빈'},
+{c:'嬪', m:'아내 빈'}, {c:'濱', m:'물가 빈'}, {c:'彬', m:'빛날 빈'}],
 '벽': [{c:'壁', m:'벽 벽'}, {c:'碧', m:'푸를 벽'}, {c:'癖', m:'버릇 벽'}, {c:'僻', m:'후미질 벽'}],
-'사': [{c:'事', m:'일 사'}, {c:'四', m:'넉 사'}, {c:'死', m:'죽을 사'}, {c:'使', m:'하여금 사'}, {c:'社', m:'모일 사'}, {c:'士', m:'선비 사'}, {c:'史', m:'사기 사'}, {c:'思', m:'생각 사'}, {c:'私', m:'사사 사'}, {c:'沙', m:'모래 사'}, {c:'師', m:'스승 사'}],
+'사': [{c:'事', m:'일 사'}, {c:'四', m:'넉 사'}, {c:'死', m:'죽을 사'}, {c:'使', m:'하여금 사'}, {c:'社', m:'모일 사'}, {c:'士', m:'선비 사'}, {c:'史', m:'사기 사'}, {c:'思', m:'생각 사'}, {c:'私', m:'사사 사'}, {c:'沙', m:'모래 사'}, {c:'師',m:'스승 사'}],
 '삭': [{c:'朔', m:'초하루 삭'}, {c:'削', m:'깎을 삭'}],
+
 '산': [{c:'山', m:'뫼 산'}, {c:'産', m:'낳을 산'}, {c:'算', m:'셈 산'}, {c:'散', m:'흩을 산'}, {c:'傘', m:'우산 산'}, {c:'酸', m:'시다 산'}],
 '살': [{c:'殺', m:'죽일 살'}, {c:'撒', m:'뿌일 살'}, {c:'薩', m:'보살 살'}, {c:'乷', m:'음역자 살'}],
 '삼': [{c:'三', m:'석 삼'}, {c:'森', m:'수풀 삼'}, {c:'蔘', m:'인삼 삼'}, {c:'滲', m:'스며들 삼'}],
-'삽': [{c:'插', m:'꽂을 삽'}, {c:'臿', m:'삽 삽'}],
-'상': [{c:'上', m:'윗 상'}, {c:'商', m:'장사 상'}, {c:'想', m:'생각 상'}, {c:'相', m:'서로 상'}, {c:'常', m:'항상 상'}, {c:'像', m:'형상 상'}, {c:'賞', m:'상줄 상'}, {c:'喪', m:'죽을 상'}, {c:'床', m:'평상 상'}, {c:'象', m:'코끼리 상'}, {c:'傷', m:'상할 상'}, {c:'詳', m:'자세할 상'}, {c:'償', m:'갚을 상'}],
-'새': [{c:'塞', m:'변방 새'}, {c:'璽', m:'옥새 새'}],
+  '삽': [{c:'插', m:'꽂을 삽'}, {c:'臿',m:'삽 삽'}],
+'상': [{c:'上', m:'윗 상'}, {c:'商', m:'장사 상'}, {c:'想', m:'생각 상'}, {c:'相', m:'서로 상'}, {c:'常', m:'항상 상'}, 
+{c:'像', m:'형상 상'}, {c:'賞', m:'상줄 상'}, {c:'喪', m:'죽을 상'}, {c:'床', m:'평상 상'}, {c:'象', m:'코끼리 상'}, {c:'傷', m:'상할 상'}, {c:'詳', m:'자세할 상'}, {c:'償', m:'갚을 상'}],
+  '새': [{c:'塞', m:'변방 새'}, {c:'璽', m:'옥새 새'}],
 '색': [{c:'色', m:'빛 색'}],
 '생': [{c:'生', m:'날 생'}],
-'서': [{c:'書', m:'글 서'}, {c:'西', m:'서녘 서'}, {c:'序', m:'차례 서'}, {c:'徐', m:'천천할 서'}, {c:'署', m:'관청 서'}, {c:'恕', m:'용서 서'}, {c:'暑', m:'더위 서'}, {c:'誓', m:'맹세 서'}, {c:'緖', m:'실마리 서'}],
+'서': [{c:'書', m:'글 서'}, {c:'西', m:'서녘 서'}, {c:'序', m:'차례 서'}, {c:'徐', m:'천천할 서'}, {c:'署', m:'관청 서'}, {c:'恕', m:'용서 서'}, {c:'暑', m:'관청 서'}, {c:'誓', m:'맹세 서'}, {c:'緖', m:'실마리 서'}],
+
 '석': [{c:'石', m:'돌 석'}, {c:'夕', m:'저녁 석'}, {c:'昔', m:'옛 석'}, {c:'席', m:'자리 석'}, {c:'錫', m:'주석 석'}, {c:'釋', m:'풀 석'}, {c:'析', m:'나눌 석'}],
-'선': [{c:'先', m:'먼저 선'}, {c:'線', m:'줄 선'}, {c:'善', m:'착할 선'}, {c:'選', m:'가릴 선'}, {c:'鮮', m:'고울 선'}, {c:'仙', m:'신선 선'}, {c:'宣', m:'베풀 선'}, {c:'禪', m:'참선 선'}, {c:'船', m:'배 선'}],
+'선': [{c:'先', m:'먼저 선'}, {c:'線', m:'줄 선'}, {c:'善', m:'착할 선'}, {c:'選', m:'가릴 선'}, {c:'鮮', m:'고울 선'}, {c:'仙', m:'신선 선'}, {c:'宣', m:'베풀 선'}, {c:'禪', m:'참선 선'}, {c:'船', m:'배 선'}, {c:'鮮', m:'고울 선'}],
 '설': [{c:'說', m:'말씀 설'}, {c:'雪', m:'눈 설'}, {c:'舌', m:'혀 설'}, {c:'設', m:'베풀 설'}],
-'성': [{c:'姓', m:'성 성'}, {c:'性', m:'성품 성'}, {c:'成', m:'이룰 성'}, {c:'城', m:'재 성'}, {c:'聲', m:'소리 성'}, {c:'誠', m:'정성 성'}, {c:'聖', m:'성스러울 성'}, {c:'星', m:'별 성'}, {c:'盛', m:'성할 성'}, {c:'省', m:'살필 성'}],
+'성': [{c:'姓', m:'성 성'}, {c:'性', m:'성품 성'}, {c:'成', m:'이룰 성'}, {c:'城', m:'재 성'}, {c:'聲', m:'소리 성'}, {c:'誠', m:'정성 성'}, {c:'聖', m:'성스러울 성'}, {c:'星', m:'별 성'},
+{c:'盛', m:'성할 성'}, {c:'省', m:'살필 성'}],
 '세': [{c:'世', m:'인간 세'}, {c:'洗', m:'씻을 세'}, {c:'稅', m:'세금 세'}, {c:'細', m:'가늘 세'}, {c:'歲', m:'해 세'}, {c:'勢', m:'권세 세'}],
-'소': [{c:'小', m:'작을 소'}, {c:'少', m:'적을 소'}, {c:'所', m:'바 소'}, {c:'消', m:'사라질 소'}, {c:'笑', m:'웃을 소'}, {c:'訴', m:'하소연할 소'}, {c:'召', m:'부를 소'}, {c:'昭', m:'밝을 소'}, {c:'蘇', m:'깨어날 소'}],
+'소': [{c:'小', m:'작을 소'}, {c:'少', m:'적을 소'}, {c:'所', m:'바 소'}, {c:'消', m:'사라질 소'}, {c:'笑', m:'웃을 소'},{c:'訴', m:'하소연할 소'}, {c:'召', m:'부를 소'}, {c:'昭', m:'밝을 소'}, {c:'蘇', m:'깨어날 소'}],
 '속': [{c:'速', m:'빠를 속'}, {c:'續', m:'이을 속'}, {c:'俗', m:'풍속 속'}, {c:'束', m:'묶을 속'}, {c:'屬', m:'속죄할 속'}],
 '손': [{c:'孫', m:'손자 손'}],
 '솔': [{c:'率', m:'거느릴 솔'}],
+  
 '송': [{c:'送', m:'보낼 송'}, {c:'松', m:'소나무 송'}, {c:'宋', m:'나라 송'}, {c:'訟', m:'송사할 송'}, {c:'誦', m:'욀 송'}, {c:'頌', m:'기릴 송'}],
-'수': [{c:'水', m:'물 수'}, {c:'手', m:'손 수'}, {c:'數', m:'셈 수'}, {c:'樹', m:'나무 수'}, {c:'秀', m:'빼어날 수'}, {c:'首', m:'머리 수'}, {c:'受', m:'받을 수'}, {c:'壽', m:'목숨 수'}, {c:'修', m:'닦을 수'}, {c:'守', m:'지킬 수'}],
+'수': [{c:'水', m:'물 수'}, {c:'手', m:'손 수'}, {c:'數', m:'셈 수'}, {c:'樹', m:'나무 수'}, {c:'秀', m:'빼어날 수'}, {c:'首', m:'머리 수'}, {c:'受', m:'받을 수'},{c:'壽', m:'목숨 수'}, {c:'修', m:'닦을 수'}, {c:'守', m:'지킬 수'}],
 '숙': [{c:'叔', m:'아재비 숙'}, {c:'宿', m:'잘 숙'}, {c:'淑', m:'맑을 숙'}, {c:'熟', m:'익을 숙'}, {c:'肅', m:'엄숙할 숙'}, {c:'菽', m:'콩 숙'}],
-'순': [{c:'純', m:'순수할 순'}, {c:'順', m:'순할 순'}, {c:'巡', m:'돌 순'}],
+'순': [{c:'純', m:'순수할 순'}, {c:'順', m:'순할 순'}, {c:'巡', m:'돌 순'}, {c:'純', m:'순수할 순'}],
 '술': [{c:'術', m:'재주 술'}, {c:'述', m:'지을 술'}],
 '습': [{c:'習', m:'익힐 습'}, {c:'濕', m:'젖을 습'}, {c:'襲', m:'엄습 습'}],
 '승': [{c:'勝', m:'이길 승'}, {c:'承', m:'이을 승'}, {c:'乘', m:'탈 승'}, {c:'昇', m:'오를 승'}, {c:'僧', m:'중 승'}, {c:'升', m:'되 승'}, {c:'繩', m:'줄 승'}],
 '슬': [{c:'瑟', m:'거문고 슬'}, {c:'膝', m:'무릎 슬'}],
 '시': [{c:'時', m:'때 시'}, {c:'市', m:'저자 시'}, {c:'詩', m:'시 시'}, {c:'始', m:'비로소 시'}, {c:'視', m:'볼 시'}, {c:'是', m:'옳을 시'}, {c:'試', m:'시험할 시'}, {c:'侍', m:'모실 시'}, {c:'矢', m:'화살 시'}],
 '식': [{c:'食', m:'밥 식'}, {c:'式', m:'법 식'}, {c:'植', m:'심을 식'}, {c:'識', m:'알 식'}, {c:'息', m:'숨쉴 식'}, {c:'蝕', m:'갉아먹을 식'}],
-'신': [{c:'新', m:'새 신'}, {c:'身', m:'몸 신'}, {c:'信', m:'믿을 신'}, {c:'神', m:'귀신 신'}, {c:'申', m:'납 신'}, {c:'伸', m:'펴낼 신'}, {c:'臣', m:'신하 신'}, {c:'辛', m:'매울 신'}],
+'신': [{c:'新', m:'새 신'}, {c:'身', m:'몸 신'}, {c:'信', m:'믿을 신'}, {c:'神', m:'귀신 신'}, {c:'申', m:'납 신'},
+{c:'伸', m:'펴낼 신'}, {c:'臣', m:'신하 신'}, {c:'辛', m:'매울 신'}],
 '실': [{c:'室', m:'집 실'}, {c:'實', m:'열매 실'}, {c:'失', m:'잃을 실'}],
 '심': [{c:'心', m:'마음 심'}, {c:'深', m:'깊을 심'}, {c:'審', m:'살필 심'}, {c:'沈', m:'잠길 심'}, {c:'尋', m:'찾을 심'}],
 '십': [{c:'十', m:'열 십'}],
@@ -2792,18 +2769,19 @@ const DEFAULT_HANJA_DICT = {
 '약': [{c:'弱', m:'약할 약'}, {c:'藥', m:'약 약'}, {c:'約', m:'맺을 약'}, {c:'若', m:'같을 약'}],
 '양': [{c:'陽', m:'볕 양'}, {c:'洋', m:'큰바다 양'}, {c:'養', m:'기를 양'}, {c:'樣', m:'모양 양'}],
 '어': [{c:'語', m:'말씀 어'}, {c:'魚', m:'고기 어'}, {c:'漁', m:'고기잡을 어'}, {c:'御', m:'거느릴 어'}, {c:'於', m:'어조사 어'}],
-'억': [{c:'億', m:'억 억'}, {c:'憶', m:'생각할 억'}, {c:'抑', m:'누눌 억'}, {c:'臆', m:'가슴 억'}],
+'억': [{c:'億', m:'억 억'}, {c:'憶', m:'생각할 억'}, {c:'抑', m:'누눌 억'},{c:'臆', m:'가슴 억'}],
 '언': [{c:'言', m:'말씀 언'}, {c:'諺', m:'속담 언'}, {c:'焉', m:'어조사 언'}],
 '업': [{c:'業', m:'업 업'}],
-'여': [{c:'如', m:'같을 여'}, {c:'餘', m:'남을 여'}, {c:'女', m:'계집 여'}, {c:'與', m:'줄 여'}, {c:'余', m:'나 여'}, {c:'輿', m:'수레 여'}],
-'역': [{c:'力', m:'힘 역'}, {c:'亦', m:'또 역'}, {c:'逆', m:'거스를 역'}, {c:'易', m:'바꿀 역'}, {c:'驛', m:'역 역'}, {c:'域', m:'지경 역'}, {c:'譯', m:'번역 역'}, {c:'役', m:'부릴 역'}, {c:'曆', m:'책력 역'}, {c:'歷', m:'지낼 역'}],
+'여': [{c:'如', m:'같을 여'}, {c:'餘', m:'남을 여'}, {c:'女', m:'계집 여'}, {c:'與', m:'줄 여'}, {c:'余', m:'나 여'}, {c:'如', m:'같을 여'}, {c:'輿', m:'수레 여'}],
+'역': [{c:'力', m:'힘 역'}, {c:'亦', m:'또 역'}, {c:'逆', m:'거스를 역'}, {c:'易', m:'바꿀 역'}, {c:'驛', m:'역 역'}, {c:'域', m:'지경 역'}, {c:'譯', m:'번역 역'}, {c:'役', m:'부릴 역'}, {c:'曆', m:'책력 역'}, {c:'歷', m:'찌낼 역'}],
 '연': [{c:'然', m:'그럴 연'}, {c:'硏', m:'갈 연'}, {c:'演', m:'펼 연'}, {c:'煙', m:'연기 연'}, {c:'緣', m:'인연 연'}, {c:'蓮', m:'연꽃 연'}, {c:'鳶', m:'솔개 연'}, {c:'延', m:'늘릴 연'}, {c:'軟', m:'연할 연'}, {c:'燕', m:'제비 연'}],
 '열': [{c:'熱', m:'더울 열'}, {c:'悅', m:'기쁠 열'}, {c:'閱', m:'검열 열'}],
-'염': [{c:'鹽', m:'소금 염'}, {c:'炎', m:'불꽃 염'}, {c:'染', m:'물들 염'}, {c:'殮', m:'염할 염'}, {c:'念', m:'생각 염'}, {c:'艶', m:'고울 염'}],
-'엽': [{c:'葉', m:'잎 엽'}, {c:'燁', m:'빛날 엽'}],
+'염': [{c:'鹽', m:'소금 염'}, {c:'炎', m:'불꽃 염'}, {c:'染', m:'물들 염'}, {c:'殮', m:'염할 염'}, {c:'念', m:'생각 염'},
+{c:'艶', m:'고울 염'}],
+'엽': [{c:'葉', m:'잎 엽'}, {c:'燁', m:'빛날 엽 '}],
 '영': [{c:'永', m:'길 영'}, {c:'英', m:'꽃부리 영'}, {c:'榮', m:'영화 영'}, {c:'迎', m:'맞을 영'}, {c:'影', m:'그림자 영'}, {c:'營', m:'경영할 영'}, {c:'泳', m:'헤엄칠 영'}, {c:'詠', m:'읊을 영'}],
 '예': [{c:'禮', m:'예의 예'}, {c:'例', m:'법식 예'}, {c:'藝', m:'재주 예'}, {c:'豫', m:'미리 예'}, {c:'銳', m:'날카로울 예'}, {c:'隶', m:'종 예'}, {c:'譽', m:'기릴 예'}],
-'오': [{c:'五', m:'다섯 오'}, {c:'午', m:'낮 오'}, {c:'悟', m:'깨달을 오'}, {c:'吾', m:'나 오'}, {c:'吳', m:'나라이름 오'}, {c:'烏', m:'까마귀 오'}, {c:'誤', m:'그릇될 오'}, {c:'汚', m:'더러울 오'}, {c:'伍', m:'무리 오'}, {c:'惡', m:'미워할 오'}],
+'오': [{c:'五', m:'다섯 오'}, {c:'午', m:'낮 오'}, {c:'悟', m:'깨달을 오'}, {c:'吾', m:'나 오'}, {c:'吳', m:'나라이름 오'}, {c:'悟', m:'깨달을 오'}, {c:'烏', m:'까마귀 오'}, {c:'誤', m:'그릇될 오'}, {c:'汚', m:'더러울 오'}, {c:'伍', m:'무리 오'}, {c:'惡', m:'미워할 오'}],
 '옥': [{c:'玉', m:'구슬 옥'}, {c:'屋', m:'집 옥'}],
 '온': [{c:'溫', m:'따뜻할 온'}, {c:'穩', m:'편안할 온'}],
 '완': [{c:'完', m:'완전할 완'}, {c:'緩', m:'느릴 완'}],
@@ -2811,17 +2789,20 @@ const DEFAULT_HANJA_DICT = {
 '외': [{c:'外', m:'바깥 외'}],
 '요': [{c:'要', m:'요긴할 요'}, {c:'腰', m:'허리 요'}, {c:'遙', m:'멀 요'}, {c:'謠', m:'노래 요'}, {c:'搖', m:'흔들 요'}, {c:'曜', m:'빛날 요'}, {c:'尿', m:'오줌 요'}],
 '욕': [{c:'欲', m:'하고자할 욕'}, {c:'辱', m:'욕될 욕'}, {c:'慾', m:'욕심 욕'}],
-'용': [{c:'用', m:'쓸 용'}, {c:'勇', m:'날랠 용'}, {c:'容', m:'얼굴 용'}, {c:'庸', m:'떳떳할 용'}],
-'우': [{c:'友', m:'벗 우'}, {c:'牛', m:'소 우'}, {c:'雨', m:'비 우'}, {c:'右', m:'오른 우'}, {c:'愚', m:'어리석을 우'}, {c:'宇', m:'집 우'}, {c:'又', m:'또 우'}, {c:'尤', m:'더욱 우'}, {c:'優', m:'넉넉할 우'}, {c:'芋', m:'토란 우'}],
-'욱': [{c:'旭', m:'아침해 욱'}, {c:'煜', m:'빛날 욱'}, {c:'頊', m:'삼갈 욱'}],
+'용': [{c:'用', m:'쓸 용'}, {c:'勇', m:'날랠 용'}, {c:'容', m:'얼굴 용'},{c:'庸', m:'떳떳할 용'}],
+'우': [{c:'友', m:'벗 우'}, {c:'牛', m:'소 우'}, {c:'雨', m:'비 우'}, {c:'右', m:'오른 우'}, {c:'愚', m:'어리석을 우'}, {c:'宇', m:'집 우'}, {c:'又', m:'또 우'}, {c:'尤', m:'더욱 우'}, {c:'優', m:'넉넉할 우'}, {c:'尤', m:'더욱 우'}, {c:'芋', m:'토란 우'}],
+  '욱': [{c:'旭', m:'아침해 욱'}, {c:'煜', m:'빛날 욱'}, {c:'頊', m:'삼갈 욱'}],
 '운': [{c:'運', m:'옮길 운'}, {c:'雲', m:'구름 운'}, {c:'云', m:'이을 운'}, {c:'韻', m:'운율 운'}],
-'웅': [{c:'雄', m:'숫컷 웅'}, {c:'熊', m:'곰 웅'}],
-'원': [{c:'元', m:'으뜸 원'}, {c:'原', m:'근원 원'}, {c:'願', m:'원할 원'}, {c:'遠', m:'멀 원'}, {c:'園', m:'동산 원'}, {c:'院', m:'집 원'}, {c:'圓', m:'둥글 원'}, {c:'員', m:'인원 원'}, {c:'怨', m:'원망 원'}, {c:'援', m:'도울 원'}, {c:'垣', m:'담 원'}, {c:'猿', m:'원숭이 원'}, {c:'源', m:'근원 원'}],
+  '웅': [{c:'雄', m:'숫컷 웅'}, {c:'熊', m:'곰 웅'}],
+'원': [{c:'元', m:'으뜸 원'}, {c:'原', m:'근원 원'}, {c:'願', m:'원할 원'}, {c:'遠', m:'멀 원'}, {c:'園', m:'동산 원'}, {c:'院', m:'집 원'}, {c:'圓', m:'둥글 원'}, {c:'員', m:'인원 원'}, {c:'怨', m:'원망 원'}, {c:'援', m:'도울 원'}, {c:'垣', m:'담 원'}, {c:'怨', m:'원망 원'}, {c:'猿', m:'원숭이 원'}, {c:'源', m:'근원 원'}],
 '월': [{c:'月', m:'달 월'}, {c:'越', m:'넘을 월'}],
-'위': [{c:'位', m:'자리 위'}, {c:'爲', m:'할 위'}, {c:'偉', m:'클 위'}, {c:'危', m:'위태할 위'}, {c:'胃', m:'밥통 위'}, {c:'威', m:'위험 위'}, {c:'圍', m:'둘레 위'}, {c:'慰', m:'위로 위'}, {c:'魏', m:'나라 위'}],
-'유': [{c:'有', m:'있을 유'}, {c:'由', m:'말미암을 유'}, {c:'油', m:'기름 유'}, {c:'遊', m:'놀 유'}, {c:'流', m:'흐를 유'}, {c:'幼', m:'어릴 유'}, {c:'柔', m:'부드러울 유'}, {c:'乳', m:'젖 유'}, {c:'柳', m:'버들 유'}, {c:'酉', m:'닭 유'}, {c:'悠', m:'멀 유'}, {c:'幽', m:'그윽할 유'}, {c:'裕', m:'넉넉할 유'}, {c:'柚', m:'유자나무 유'}, {c:'楡', m:'느릅나무 유'}, {c:'誘', m:'꾈 유'}, {c:'宥', m:'용서 유'}, {c:'兪', m:'대답할 유'}, {c:'庾', m:'곳집 유'}],
-'육': [{c:'六', m:'여섯 육'}, {c:'育', m:'기를 육'}, {c:'肉', m:'고기 육'}, {c:'陸', m:'뭍 육'}, {c:'戮', m:'죽일 육'}],
-'윤': [{c:'潤', m:'윤택할 윤'}, {c:'尹', m:'다스릴 윤'}, {c:'倫', m:'인륜 윤'}, {c:'閏', m:'윤달 윤'}, {c:'侖', m:'둥글 윤'}, {c:'輪', m:'바퀴 윤'}, {c:'贇', m:'예쁠 윤'}],
+'위': [{c:'位', m:'자리 위'}, {c:'爲', m:'할 위'}, {c:'偉', m:'클 위'}, {c:'危', m:'위태할 위'}, {c:'胃', m:'밥통 위'}, {c:'威', m:'위험 위'}, {c:'圍', m:'둘레 위'}, {c:'慰', m:'위로 위'}, {c:'偉', m:'휼륭할 위'}, {c:'魏', m:'나라 위'}],
+'유': [{c:'有', m:'있을 유'}, {c:'由', m:'말미암을 유'}, {c:'油', m:'기름 유'}, {c:'遊', m:'놀 유'}, {c:'流', m:'흐를 유'}, {c:'幼', m:'어릴 유'}, {c:'柔', m:'부드러울 유'}, {c:'油', m:'기름 유'},
+ {c:'乳', m:'젖 유'}, {c:'柳', m:'버들 유'}, {c:'酉', m:'닭 유'}, {c:'悠', m:'멀 유'}, {c:'幽', m:'그윽할 유'}, {c:'裕', m:'넉넉할 유'}, {c:'油', m:'기름 유'},
+ {c:'柚', m:'유자나무 유'}, {c:'楡', m:'느릅나무 유'}, {c:'誘', m:'꾈 유'}, {c:'宥', m:'용서 유'}, {c:'兪', m:'대답할 유'}, {c:'庾', m:'곳집 유'}],
+  '육': [{c:'六', m:'여섯 육'}, {c:'育', m:'기를 육'}, {c:'肉', m:'고기 육'}, {c:'陸', m:'뭍 육'}, {c:'戮', m:'죽일 육'}],
+'윤': [{c:'潤', m:'윤택할 윤'}, {c:'潤', m:'윤택할 윤'}, {c:'尹', m:'다스릴 윤'}, 
+{c:'倫', m:'인륜 윤'}, {c:'閏', m:'윤달 윤'}, {c:'侖', m:'둥글 윤'}, {c:'閏', m:'윤달 윤'}, {c:'輪', m:'바퀴 윤'}, {c:'贇', m:'예쁠 윤'}],
 '은': [{c:'恩', m:'은혜 은'}, {c:'銀', m:'은 은'}, {c:'隱', m:'숨을 은'}, {c:'誾', m:'온화할 은'}, {c:'殷', m:'은나라 은'}],
 '을': [{c:'乙', m:'새 을'}],
 '음': [{c:'音', m:'소리 음'}, {c:'飮', m:'마실 음'}, {c:'陰', m:'그늘 음'}, {c:'淫', m:'음란할 음'}, {c:'吟', m:'읊을 음'}, {c:'蔭', m:'그늘 음'}],
@@ -2829,93 +2810,106 @@ const DEFAULT_HANJA_DICT = {
 '응': [{c:'應', m:'응할 응'}, {c:'凝', m:'엉길 응'}],
 '의': [{c:'意', m:'뜻 의'}, {c:'義', m:'옳을 의'}, {c:'醫', m:'의원 의'}, {c:'衣', m:'옷 의'}, {c:'議', m:'의논할 의'}, {c:'依', m:'의지할 의'}, {c:'疑', m:'의심할 의'}, {c:'矣', m:'어조사 의'}, {c:'毅', m:'굳셀 의'}, {c:'椅', m:'의자 의'}, {c:'宜', m:'마땅할 의'}],
 '이': [{c:'二', m:'두 이'}, {c:'以', m:'써 이'}, {c:'李', m:'성 이'}, {c:'耳', m:'귀 이'}, {c:'已', m:'이미 이'}, {c:'而', m:'말이을 이'}, {c:'伊', m:'저 이'}, {c:'夷', m:'오랑캐 이'}, {c:'吏', m:'벼슬아치 이'}],
-'익': [{c:'益', m:'더할 익'}, {c:'翼', m:'날개 익'}, {c:'翊', m:'도울 익'}, {c:'匿', m:'숨을 익'}, {c:'溺', m:'빠질 익'}, {c:'弋', m:'주살 익'}, {c:'瀷', m:'강이름 익'}, {c:'翌', m:'다음날 익'}, {c:'鷁', m:'익조 익'}],
-'인': [{c:'人', m:'사람 인'}, {c:'因', m:'인할 인'}, {c:'引', m:'끌 인'}, {c:'忍', m:'참을 인'}, {c:'認', m:'알 인'}, {c:'印', m:'도장 인'}, {c:'仁', m:'어질 인'}, {c:'寅', m:'동방 인'}, {c:'姻', m:'혼인 인'}],
+'익': [{c:'益', m:'더할 익'}, {c:'翼', m:'날개 익'}, {c:'翊', m:'도울 익'}, {c:'匿', m:'숨을 익'}, {c:'溺', m:'빠질 익'}, {c:'弋 ', m:'주살 익'}, {c:'瀷', m:'강이름 익'}, {c:'翌 ', m:'다음날 익'}, {c:'鷁 ', m:'익조 익'}],
+'인': [{c:'人', m:'사람 인'}, {c:'因', m:'인할 인'}, {c:'引', m:'끌 인'}, {c:'忍', m:'참을 인'}, {c:'認', m:'알 인'}, {c:'印', m:'도장 인'}, {c:'仁', m:'어질 인'}, {c:'寅', m:'동방 인'}, {c:'引', m:'끌 인'}, {c:'姻', m:'혼인 인'}],
 '일': [{c:'一', m:'한 일'}, {c:'日', m:'날 일'}, {c:'逸', m:'편안할 일'}],
 '임': [{c:'任', m:'맡길 임'}, {c:'林', m:'수풀 임'}, {c:'壬', m:'아홉째 천간 임'}, {c:'賃', m:'품팔이 임'}, {c:'妊', m:'아이밸 임'}, {c:'臨', m:'임할 임'}],
 '입': [{c:'入', m:'들 입'}, {c:'立', m:'설 입'}, {c:'粒', m:'낟알 입'}, {c:'笠', m:'삿갓 입'}],
 '자': [{c:'子', m:'아들 자'}, {c:'字', m:'글자 자'}, {c:'自', m:'스스로 자'}, {c:'者', m:'놈 자'}, {c:'姉', m:'손윗누이 자'}, {c:'尺', m:'척 자'}, {c:'紫', m:'보라 자'}, {c:'慈', m:'자비 자'}, {c:'刺', m:'찌를 자'}],
 '작': [{c:'作', m:'지을 작'}, {c:'昨', m:'어제 작'}, {c:'爵', m:'벼슬 작'}, {c:'酌', m:'따를 작'}, {c:'雀', m:'참새 작'}, {c:'鵲', m:'까치 작'}, {c:'斫', m:'벨 작'}, {c:'灼', m:'사를 작'}, {c:'勺', m:'구기 작'}],
 '잔': [{c:'殘', m:'남을 잔'}, {c:'盞', m:'잔 잔'}],
-'잠': [{c:'蠶', m:'누애 잠'}, {c:'潛', m:'잠길 잠'}, {c:'暫', m:'잠깐 잠'}, {c:'箴', m:'경계할 잠'}, {c:'岑', m:'봉우리 잠'}],
-'잡': [{c:'雜', m:'섞일 잡'}, {c:'匝', m:'두루 잡'}],
-'장': [{c:'長', m:'길 장'}, {c:'張', m:'베풀 장'}, {c:'藏', m:'감출 장'}, {c:'將', m:'장수 장'}, {c:'腸', m:'창자 장'}, {c:'場', m:'마당 장'}, {c:'章', m:'글 장'}, {c:'醬', m:'장 장'}, {c:'壯', m:'장할 장'}],
-'재': [{c:'才', m:'재주 재'}, {c:'材', m:'재목 재'}, {c:'財', m:'재물 재'}, {c:'在', m:'있을 재'}, {c:'再', m:'다시 재'}, {c:'災', m:'재앙 재'}, {c:'宰', m:'재상 재'}, {c:'哉', m:'어조사 재'}, {c:'裁', m:'마를 재'}],
-'저': [{c:'抵', m:'막을 저'}, {c:'貯', m:'쌓을 저'}],
-'적': [{c:'敵', m:'대적할 적'}, {c:'的', m:'과녁 적'}, {c:'赤', m:'붉을 적'}, {c:'賊', m:'도적 적'}, {c:'適', m:'마침 적'}, {c:'寂', m:'고요할 적'}, {c:'跡', m:'자취 적'}, {c:'笛', m:'피리 적'}],
-'전': [{c:'田', m:'밭 전'}, {c:'傳', m:'전할 전'}, {c:'殿', m:'궁전 전'}, {c:'電', m:'번개 전'}, {c:'戰', m:'싸울 전'}, {c:'展', m:'펼 전'}],
-'절': [{c:'節', m:'마디 절'}, {c:'切', m:'끊을 절'}, {c:'折', m:'꺾을 절'}, {c:'絶', m:'끊을 절'}],
-'점': [{c:'占', m:'점칠 점'}, {c:'點', m:'점 점'}],
-'접': [{c:'接', m:'이을 접'}],
-'정': [{c:'正', m:'바를 정'}, {c:'丁', m:'고무래 정'}, {c:'釘', m:'못 정'}, {c:'鼎', m:'솥 정'}, {c:'庭', m:'뜰 정'}, {c:'政', m:'정사 정'}],
-'제': [{c:'第', m:'차례 제'}, {c:'制', m:'절제 제'}, {c:'製', m:'지을 제'}, {c:'帝', m:'임금 제'}, {c:'弟', m:'아우 제'}, {c:'祭', m:'제사 제'}, {c:'濟', m:'건널 제'}, {c:'諸', m:'모두 제'}],
-'조': [{c:'早', m:'일찍 조'}, {c:'朝', m:'아침 조'}, {c:'祖', m:'조상 조'}, {c:'造', m:'지을 조'}, {c:'組', m:'짤 조'}, {c:'調', m:'고를 조'}, {c:'鳥', m:'새 조'}, {c:'弔', m:'조상할 조'}, {c:'照', m:'비출 조'}, {c:'租', m:'세금 조'}, {c:'操', m:'잡을 조'}, {c:'潮', m:'조수 조'}, {c:'趙', m:'나라이름 조'}],
+  '잠': [{c:'蠶', m:'누애 잠'}, {c:'潛', m:'잠길 잠'}, {c:'暫', m:'잠깐 잠'}, {c:'箴', m:'경계할 잠'}, {c:'岑', m:'봉우리 잠'}],
+'잡' : [{c:'雜', m:'삮일 잡'}, {c:'匝', m:'두루 잡'}],
+
+'장': [{c:'長', m:'길 장'}, {c:'張', m:'베풀 장'}, {c:'藏', m:'감출 장'},{c:'將', m:'장수 장'}, {c:'腸', m:'창자 장'}, {c:'場', m:'마당 장'}, {c:'章', m:'글 장'}, {c:'醬', m:'장 장'}, {c:'壯', m:'장할 장'}],
+  '재': [{c:' 才', m:'재주 재'}, {c:'材', m:'재목 재'}, {c:'財', m:'재물 재'},
+{c:'在', m:'있을 재'}, {c:'再', m:'다시 재'}, {c:'災', m:'재앙 재'}, {c:'宰', m:'재상 재'}, {c:'哉', m:'어조사 재'},{c:'裁', m:'마를 재'}
+],
+  '저': [{c:'抵', m:'막을 저'}, {c:'貯', m:'쌓을 저'}],
+  '적': [{c:'敵', m:'대적할 적'}, {c:'的', m:'과녁 적'}, {c:'赤', m:'붉을 적'}, {c:'賊', m:'도적 적'}, {c:'適', m:'마침 적'}, {c:'寂', m:'고요할 적'}, {c:'跡', m:'자취 적'}, {c:'笛', m:'피리 적'}],
+  '전': [{c:'田', m:'밭 전'}, {c:'傳', m:'전할 전'}, {c:'殿', m:'궁전 전 '},{c:'電', m:'번개 전'}, {c:'戰', m:'싸울 전'}, {c:'展', m:'펼 전'}],  
+  '절': [{c:'節', m:'마디 절'}, {c:'切', m:'끊을 절'}, {c:'折', m:'꺾을 절'},
+{c:'絶', m:' 끊을 절'}],
+  '점': [{c:'占', m:'점칠 점'},{c:'點', m:'점 점'}],
+  '접': [{c:'接', m:'이을 접'}],
+  '정': [{c:'正', m:'바를 정'}, {c:'丁', m:'고무래 정 '}, {c:'釘', m:'못 정'}, {c:'鼎', m:'솥 정'}, {c:'庭', m:'뜰 정'}, {c:'政', m:'정사 정'}],
+  '제': [{c:' 第', m:'차례 제'}, {c:'制', m:'절제 제'}, {c:'製', m:'지을 제'},
+{c:'帝', m:'임금 제'}, {c:'弟', m:'아우 제'}, {c:'祭', m:'제사 제'}, {c:'濟', m:'건널 제'}, {c:'諸', m:'모두 제'}
+],
+'조': [{c:' 早', m:'일찍 조'}, {c:'朝', m:'아침 종'}, {c:'祖', m:'조상 조'},
+{c:'造', m:'지을 조'}, {c:'組', m:'짤 조'}, {c:'調', m:'고를 조'}, {c:'鳥', m:'새 조'},{c:'弔', m:'조상할 조'}, {c:'照', m:'비출 조'}, {c:'租', m:'세금 조'}, {c:'操', m:'잡을 조'}, {c:'潮', m:'조수 조'}, {c:'趙', m:'나라이름 조'}],
 '족': [{c:'足', m:'발 족'}],
-'졸': [{c:'卒', m:'병사 졸'}],
-'종': [{c:'終', m:'마칠 종'}, {c:'宗', m:'마루 종'}, {c:'從', m:'쫓을 종'}, {c:'鐘', m:'쇠북 종'}],
-'주': [{c:'宙', m:'집 주'}, {c:'酒', m:'술 주'}, {c:'主', m:'주인 주'}, {c:'柱', m:'기둥 주'}, {c:'晝', m:'낮 주'}, {c:'註', m:'주석 주'}, {c:'周', m:'두루 주'}, {c:'週', m:'돌 주'}, {c:'州', m:'고을 주'}, {c:'住', m:'살 주'}],
-'죽': [{c:'竹', m:'대 죽'}],
-'준': [{c:'準', m:'준할 준'}, {c:'俊', m:'준걸 준'}, {c:'竣', m:'마칠 준'}],
-'중': [{c:'中', m:'가운데 중'}, {c:'重', m:'무거울 중'}, {c:'衆', m:'무리 중'}, {c:'仲', m:'버금 중'}],
-'지': [{c:'地', m:'땅 지'}, {c:'枝', m:'가지 지'}, {c:'志', m:'뜻 지'}, {c:'指', m:'가리킬 지'}, {c:'之', m:'갈 지'}, {c:'知', m:'알 지'}, {c:'誌', m:'기록할 지'}, {c:'紙', m:'종이 지'}, {c:'持', m:'가질 지'}, {c:'支', m:'지탱 지'}, {c:'止', m:'그칠 지'}, {c:'至', m:'이를 지'}, {c:'智', m:'지혜 지'}, {c:'池', m:'연못 지'}, {c:'只', m:'다만 지'}, {c:'脂', m:'기름 지'}, {c:'遲', m:'더딜 지'}, {c:'旨', m:'뜻 지'}],
-'직': [{c:'直', m:'곧을 직'}, {c:'職', m:'직분 직'}],
-'진': [{c:'進', m:'나아갈 진'}, {c:'眞', m:'참 진'}, {c:'珍', m:'보배 진'}, {c:'震', m:'진동 진'}, {c:'診', m:'볼 진'}, {c:'陣', m:'진칠 진'}, {c:'鎭', m:'진압할 진'}, {c:'津', m:'나루 진'}, {c:'晉', m:'나아갈 진'}, {c:'秦', m:'진나라 진'}, {c:'盡', m:'다할 진'}, {c:'塵', m:'티끌 진'}, {c:'辰', m:'별 진'}, {c:'疹', m:'홍역 진'}],
-'질': [{c:'質', m:'바탕 질'}, {c:'疾', m:'병 질'}, {c:'膣', m:'질 질'}, {c:'嫉', m:'미워할 질'}],
-'집': [{c:'集', m:'모일 집'}],
-'징': [{c:'懲', m:'징벌할 징'}, {c:'徵', m:'부를 징'}, {c:'澄', m:'맑을 징'}],
-'즉': [{c:'卽', m:'곧 즉'}],
-'차': [{c:'車', m:'수레 차'}, {c:'次', m:'다음 차'}, {c:'差', m:'어긋날 차'}, {c:'借', m:'빌릴 차'}, {c:'此', m:'이 차'}, {c:'且', m:'또 차'}],
-'착': [{c:'着', m:'붙을 착'}, {c:'錯', m:'어긋날 착'}, {c:'捉', m:'잡을 착'}, {c:'窄', m:'좁을 착'}, {c:'鑿', m:'뚫을 착'}],
-'찬': [{c:'贊', m:'도울 찬'}, {c:'讚', m:'기릴 찬'}, {c:'燦', m:'빛날 찬'}, {c:'饌', m:'반찬 찬'}, {c:'撰', m:'지을 찬'}],
+  '졸': [{c:'竹', m:'병사 졸'}],
+  '종': [{c:' 終', m:'마칠 종'}, {c:'宗', m:'마루 종'}, {c:'從', m:'쫒을 종'},
+{c:'鐘', m:'쇠북 종'}, {c:'終', m:'마칠 종'}],
+  '주': [{c:'宙', m:'집 주'}, {c:'酒', m:'술 주'} ,{c:'主', m:'주인 주'},{c:'柱', m:'기둥 주'}, {c:'晝', m:'낮 주'}, {c:'註', m:'주석 주'}, {c:'周', m:'두루 주'}, {c:'週', m:'돌 주'}, {c:'州', m:'고을 주'}, {c:'住', m:'살 주'}],
+  '죽': [{c:'竹', m:'대 죽'}],
+  '준': [{c:'準', m:'준할 준'}, {c:'俊', m:'준걸 준'}, {c:'竣', m:'맞칠 준'}],
+  '중': [{c:'中', m:'가운데 중'},{c:'重', m:'무거울 중'}, {c:'衆', m:'무리 중'}, {c:'仲', m:'버금 중'}],
+  '지': [{c:'地', m:'땅 지'}, {c:'枝', m:'가지 지'}, {c:'志', m:'뜻 지'}, {c:'指', m:'가리킬 지'}, {c:'之', m:'갈 지'}, {c:'知', m:'알 지'}, {c:'誌', m:'기록할 지'}, {c:'紙', m:'종이 지'}, {c:'持', m:'가질 지'}, {c:'支', m:'지탱 지'}, {c:'止', m:'그칠 지'}, {c:'至', m:'이를 지'}, {c:'智', m:'지혜 지'}, {c:'池', m:'연못 지'}, {c:'只', m:'다만 지'}, {c:'脂', m:'기름 지'}, {c:'遲', m:'더딜 지'}, {c:'旨', m:'뜻 지'}],
+  '직': [{c:'直', m:'곧을 돈'}, {c:'職', m:'직분 직'}],
+  '진': [{c:'進', m:'나아갈 진'}, {c:'眞', m:'참 진'}, {c:'眞', m:'참 진'}, {c:'珍', m:'보배 진'}, {c:'震', m:'진동 진'}, {c:'診', m:'볼 진'}, {c:'陣', m:'진칠 진'}, {c:'鎭', m:'진합할 진'}, {c:'津', m:'나루 진'}, {c:'晉', m:'나아갈 진'}, {c:'秦', m:'진나라 진'}, {c:'盡', m:'다할 진'}, {c:'塵', m:'티끌 진'}, {c:'辰', m:'별 진'}, {c:'疹', m:'홍역 진'}],
+  '질': [{c:'質', m:'바탕 질'}, {c:'疾', m:'병 질'}, {c:'膣', m:'질 질'}, {c:'嫉', m:'미워할 질'}],
+  '집': [{c:'集', m:'모일 집'}],
+  '징': [{c:'懲', m:'징벌할 징'}, {c:'徵', m:'부를 징'}, {c:'澄', m:'맑을 징'}],
+  '즉': [{c:'卽', m:'곧 즉'}],
+    '차': [{c:'車', m:'수레 차'}, {c:'次', m:'다음 차'}, {c:'差', m:'어긋날 차'}, 
+{c:'借', m:'빌릴 차'}, {c:'此', m:'이 차'},{c:'且', m:'또 차'}],
+'착': [{c:'着', m:'붙을 착'}, {c:'錯', m:'어긋날 착'}, {c:'捉', m:'잡을 착'}, {c:'窄', m:'좁을 착'}, {c:'鑿', m:'뚫을 착'}], 
+'찬': [{c:'贊', m:'도울 찬'}, {c:'讚', m:'길릴 찬'}, {c:'燦', m:'빛날 찬'}, {c:'饌', m:'반찬 찬'}, {c:'撰', m:'지을 찬'}],
 '찰': [{c:'察', m:'살필 찰'}, {c:'札', m:'편지 찰'}, {c:'刹', m:'절 찰'}, {c:'擦', m:'문지를 찰'}],
-'참': [{c:'參', m:'참여할 참'}, {c:'慘', m:'참혹할 참'}, {c:'斬', m:'벨 참'}, {c:'慙', m:'부끄러울 참'}, {c:'懺', m:'뉘우칠 참'}, {c:'塹', m:'해자 참'}, {c:'僭', m:'참람할 참'}],
-'창': [{c:'窓', m:'창 창'}, {c:'唱', m:'부를 창'}, {c:'倉', m:'곳집 창'}, {c:'昌', m:'창성할 창'}, {c:'創', m:'비롯할 창'}, {c:'槍', m:'무기창 창'}, {c:'娼', m:'계집 창'}, {c:'蒼', m:'푸를 창'}],
+'참': [{c:'參', m:'참여할 참'}, {c:'慘', m:'참혹할 참'}, {c:'斬', m:'벨 참'}, {c:'慙', m:'부끄러울 참'}, {c:'懺', m:'뉘우칠 참'}, {c:'塹', m:'참혹할 참'}, {c:'僭', m:'참람할 참'}],
+'창': [{c:'窓', m:'창 창'}, {c:'唱', m:'부를 창'}, {c:'倉', m:'곳집 창'}, {c:'昌', m:'창성할 창'}, {c:'創', m:'비롯할 창'}, {c:'槍', m:'무기창 창'}, {c:'唱', m:'부를 창'}, {c:'娼', m:'노는 계집 창'}, {c:'蒼', m:'푸를 창'}],
 '채': [{c:'採', m:'캘 채'}, {c:'菜', m:'나물 채'}, {c:'彩', m:'채색 채'}, {c:'債', m:'빚 채'}, {c:'采', m:'캘 채'}],
 '책': [{c:'冊', m:'책 책'}, {c:'責', m:'꾸짖을 책'}],
 '처': [{c:'處', m:'곳 처'}, {c:'妻', m:'아내 처'}, {c:'凄', m:'슬퍼할 처'}, {c:'悽', m:'슬퍼할 처'}],
 '척': [{c:'尺', m:'자 척'}, {c:'隻', m:'외짝 척'}, {c:'戚', m:'친척 척'}, {c:'斥', m:'물리칠 척'}, {c:'脊', m:'등마루 척'}],
 '천': [{c:'天', m:'하늘 천'}, {c:'千', m:'일천 천'}, {c:'川', m:'내 천'}, {c:'泉', m:'샘 천'}, {c:'淺', m:'얕을 천'}, {c:'賤', m:'천할 천'}, {c:'踐', m:'밟을 천'}, {c:'遷', m:'옮길 천'}, {c:'薦', m:'천거할 천'}],
 '철': [{c:'鐵', m:'쇠 철'}, {c:'哲', m:'밝을 철'}, {c:'徹', m:'뚫을 철'}, {c:'凸', m:'볼록 철'}, {c:'撤', m:'거둘 철'}],
-'첨': [{c:'尖', m:'뾰족할 첨'}, {c:'添', m:'더할 첨'}],
-'청': [{c:'靑', m:'푸를 청'}, {c:'淸', m:'맑을 청'}, {c:'廳', m:'관청 청'}, {c:'聽', m:'들을 청'}, {c:'請', m:'청할 청'}, {c:'晴', m:'갤 청'}],
+'첨': [{c:'尖', m:'뾰족할 첨'}, {c:'添', m:'더할 첨'}], 
+'청': [{c:'靑', m:'푸를 청'}, {c:'淸', m:'맑을 청'}, {c:'廳', m:'관청 청'}, {c:'聽', m:'들을 청'}, {c:'請', m:'청할 청'}, 
+{c:'請', m:'청할 청'}, {c:'廳', m:'관청 청'}, {c:'晴', m:'갤 청'}],
 '체': [{c:'體', m:'몸 체'}],
-'초': [{c:'初', m:'처음 초'}, {c:'草', m:'풀 초'}, {c:'招', m:'부를 초'}, {c:'超', m:'뛰어넘을 초'}, {c:'秒', m:'시간초 초'}, {c:'燭', m:'촛불 초'}, {c:'醋', m:'식초 초'}, {c:'礎', m:'주초돌 초'}, {c:'肖', m:'닮을 초'}, {c:'抄', m:'베낄 초'}, {c:'楚', m:'회초리 초'}, {c:'梢', m:'나무끝 초'}, {c:'貂', m:'담비 초'}],
+'초': [{c:'初', m:'처음 초'}, {c:'草', m:'풀 초'}, {c:'招', m:'부를 초'}, {c:'超', m:'뛰어넘을 초'}, {c:'秒', m:'시간초 초'}, {c:'燭', m:'촛불 초'}, {c:'醋', m:'식초 초'}, {c:'礎', m:'주초돌 초'}, {c:'燭', m:'촛불 초'}, {c:'肖', m:'닮을 초'}, {c:'抄', m:'베낄 초'}, {c:'楚', m:'회초리 초'}, {c:'梢', m:'나무끝 초'},
+{c:'貂', m:'담비 초'}],
 '촉': [{c:'燭', m:'촛불 촉'}, {c:'促', m:'재촉할 촉'}, {c:'觸', m:'닿을 촉'}, {c:'蜀', m:'애벌레 촉'}, {c:'髑', m:'해골 촉'}],
 '촌': [{c:'村', m:'마을 촌'}, {c:'寸', m:'마디 촌'}],
 '총': [{c:'總', m:'다 총'}, {c:'銃', m:'총 총'}, {c:'聰', m:'귀밝을 총'}],
 '최': [{c:'最', m:'가장 최'}, {c:'崔', m:'성 최'}],
-'추': [{c:'秋', m:'가을 추'}, {c:'追', m:'쫓을 추'}, {c:'推', m:'밀 추'}, {c:'抽', m:'뽑을 추'}, {c:'椎', m:'등뼈 추'}, {c:'醜', m:'추할 추'}, {c:'錐', m:'송곳 추'}, {c:'鰍', m:'미꾸리 추'}],
-'축': [{c:'祝', m:'빌 축'}, {c:'築', m:'쌓을 축'}, {c:'丑', m:'소 축'}, {c:'蹴', m:'찰 축'}],
+'추': [{c:'秋', m:'가을 추'}, {c:'追', m:'쫓을 추'}, {c:'推', m:'밀 추'}, {c:'抽', m:'뽑을 추'}, {c:'椎', m:'등뼈 추'}, {c:'推', m:'밀 추'}, {c:'醜', m:'추할 추'}, {c:'錐', m:'송곳 추'}, {c:'鰍', m:'미꾸리 추'}],
+'축': [{c:'祝', m:'빌 축'}, {c:'築', m:'쌓을 축'}, {c:'丑', m:'소 축'}, {c:'蹴', m:'찰 축'}, {c:'築', m:'쌓을 축'}],
 '춘': [{c:'春', m:'봄 춘'}],
 '출': [{c:'出', m:'날 출'}, {c:'黜', m:'물리칠 출'}, {c:'朮', m:'차조 출'}],
 '충': [{c:'忠', m:'충성 충'}, {c:'蟲', m:'벌레 충'}, {c:'充', m:'찰 충'}, {c:'衝', m:'부딪출 충'}, {c:'沖', m:'빌 충'}, {c:'衷', m:'정성 충'}],
-'취': [{c:'取', m:'가질 취'}, {c:'就', m:'나아갈 취'}, {c:'醉', m:'취할 취'}, {c:'吹', m:'불 취'}, {c:'臭', m:'냄새 취'}, {c:'趣', m:'달릴 취'}],
+'취': [{c:'取', m:'가질 취'}, {c:'就', m:'나아갈 취'}, {c:'醉', m:'취할 취'}, {c:'吹', m:'불 취'}, {c:'臭', m:'냄새 취'}, {c:'趣', m:'달릴 취'}, {c:'醉', m:'취할 취'}],
 '측': [{c:'側', m:'곁 측'}, {c:'測', m:'잴 측'}, {c:'仄', m:'기울 측'}, {c:'惻', m:'슬퍼할 측'}],
 '치': [{c:'治', m:'다스릴 치'}, {c:'致', m:'이를 치'}, {c:'齒', m:'이 치'}, {c:'値', m:'값 치'}, {c:'恥', m:'부끄러워할 치'}, {c:'置', m:'둘 치'}],
 '칙': [{c:'則', m:'법칙 칙'}, {c:'勅', m:'조서 칙'}, {c:'飭', m:'단속할 칙'}],
 '친': [{c:'親', m:'친할 친'}],
 '칠': [{c:'七', m:'일곱 칠'}, {c:'柒', m:'옻 칠'}],
-'침': [{c:'侵', m:'침노할 침'}, {c:'沈', m:'잠길 침'}, {c:'針', m:'바늘 침'}, {c:'鍼', m:'침 침'}, {c:'枕', m:'베개 침'}, {c:'寢', m:'잘 침'}],
+'침': [{c:'侵', m:'침노할 침'}, {c:'沈', m:'잠길 침'}, {c:'針', m:'바늘 침'}, {c:'鍼', m:'침 침'}, {c:'侵', m:'침범할 침'}, {c:'枕', m:'베개 침'}, {c:'寢', m:'잘 침'}],
+  
 '쾌': [{c:'快', m:'쾌할 쾌'}, {c:'夬', m:'터놓을 쾌'}],
 '타': [{c:'他', m:'다를 타'}, {c:'打', m:'칠 타'}],
-'탄': [{c:'炭', m:'숯 탄'}, {c:'彈', m:'탄알 탄'}, {c:'誕', m:'태어날 탄'}, {c:'呑', m:'삼킬 탄'}, {c:'坦', m:'평탄 탄'}],
+'탄': [{c:'炭', m:'숯 탄'}, {c:'彈', m:'탄알 탄'}, {c:'誕', m:'태아날 탄'},{c:'呑', m:'삼킬 탄'}, {c:'坦', m:'평탄 탄'}],
 '탈': [{c:'脫', m:'벗을 탈'}],
 '탐': [{c:'探', m:'찾을 탐'}, {c:'貪', m:'탐낼 탐'}],
 '탑': [{c:'塔', m:'탑 탑'}],
 '태': [{c:'太', m:'클 태'}, {c:'態', m:'모습 태'}, {c:'泰', m:'클 태'}, {c:'胎', m:'아이벨 태'}, {c:'怠', m:'게으를 태'}, {c:'殆', m:'위태로울 태'}, {c:'台', m:'별 태'}, {c:'兌', m:'기쁠 태'}, {c:'笞', m:'볼기칠 태'}, {c:'颱', m:'태풍 태'}],
 '택': [{c:'宅', m:'집 택'}, {c:'擇', m:'가릴 택'}, {c:'澤', m:'못 택'}],
 '토': [{c:'土', m:'흙 토'}, {c:'吐', m:'토할 토'}, {c:'兔', m:'토끼 토'}, {c:'討', m:'칠 토'}],
-'통': [{c:'通', m:'통할 통'}, {c:'統', m:'거느릴 통'}, {c:'痛', m:'아플 통'}, {c:'桶', m:'통 통'}, {c:'慟', m:'서러워할 통'}],
-'퇴': [{c:'退', m:'물러날 퇴'}, {c:'堆', m:'쌓을 퇴'}, {c:'頹', m:'무너질 퇴'}, {c:'褪', m:'바랠 퇴'}, {c:'腿', m:'넓적다리 퇴'}],
+'통': [{c:'通', m:'통할 통'}, {c:'統', m:'거느릴 통'}, {c:'痛', m:'아플 통'},{c:'桶', m:'통 통'}, {c:'慟', m:'서러워할 통'}],
+'퇴': [{c:'退', m:'물러날 퇴'}, {c:'堆', m:'쌓을 퇴'}, {c:'頹', m:'무너질 퇴'},{c:'褪', m:'바랠 퇴'}, {c:'腿', m:'넓적다리 퇴'}],
 '투': [{c:'投', m:'던질 투'}, {c:'鬪', m:'싸울 투'}, {c:'透', m:'사무칠 투'}, {c:'套', m:'덮개 투'}, {c:'妬', m:'질투 투'}],
 '특': [{c:'特', m:'특별할 특'}],
 '파': [{c:'波', m:'물결 파'}, {c:'破', m:'깨뜨릴 파'}, {c:'播', m:'뿌릴 파'}, {c:'派', m:'갈래 파'}, {c:'把', m:'잡을 파'}, {c:'罷', m:'파할 파'}, {c:'頗', m:'자못 파'}],
 '판': [{c:'判', m:'판단할 판'}, {c:'板', m:'널 판'}, {c:'版', m:'판목 판'}],
+
 '팔': [{c:'八', m:'여덟 팔'}],
 '패': [{c:'敗', m:'패할 패'}, {c:'貝', m:'조개 패'}, {c:'牌', m:'패 패'}, {c:'覇', m:'으뜸 패'}],
-'편': [{c:'便', m:'편할 편'}, {c:'片', m:'조각 편'}, {c:'篇', m:'책 편'}],
+'편': [{c:'便', m:'편할 편'}, {c:'片', m:'조각 편'}, {c:'篇', m:'책篇'}],
 '평': [{c:'平', m:'평평 평'}, {c:'坪', m:'들 평'}, {c:'評', m:'평할 평'}],
-'폐': [{c:'閉', m:'닫을 폐'}, {c:'廢', m:'폐할 폐'}, {c:'肺', m:'허파 폐'}, {c:'弊', m:'폐단 폐'}, {c:'幣', m:'비단 폐'}, {c:'蔽', m:'덮을 폐'}, {c:'斃', m:'죽을 폐'}, {c:'吠', m:'짖을 폐'}],
+'폐': [{c:'閉', m:'닫을 폐'}, {c:'廢', m:'폐할 폐'}, {c:'肺', m:'허파 폐'}, {c:'弊', m:'폐단 폐'}, {c:'幣', m:'비단 폐'}, {c:'蔽', m:'덮을 폐'}, {c:'幣', m:'섬돌 폐'}, {c:'斃', m:'죽을 폐'}, {c:'吠', m:'짖을 폐'}],
 '포': [{c:'布', m:'베 포'}, {c:'抱', m:'안을 포'}, {c:'包', m:'쌀 포'}, {c:'砲', m:'대포 포'}, {c:'浦', m:'물가개 포'}, {c:'胞', m:'태보 포'}, {c:'飽', m:'배부를 포'}, {c:'怖', m:'두려워할 포'}, {c:'抛', m:'던질 포'}],
 '표': [{c:'表', m:'겉 표'}, {c:'票', m:'표 표'}, {c:'標', m:'표할 표'}, {c:'漂', m:'떠다닐 표'}, {c:'瓢', m:'바가지 표'}, {c:'鰾', m:'부레 표'}],
 '품': [{c:'品', m:'물건 품'}],
@@ -2924,11 +2918,12 @@ const DEFAULT_HANJA_DICT = {
 '필': [{c:'必', m:'반드시 필'}, {c:'筆', m:'붓 필'}],
 '하': [{c:'下', m:'아래 하'}, {c:'河', m:'물 하'}, {c:'夏', m:'여름 하'}, {c:'何', m:'어찌 하'}, {c:'賀', m:'하례 하'}, {c:'荷', m:'멜 하'}],
 '학': [{c:'學', m:'배울 학'}, {c:'鶴', m:'학 학'}, {c:'虐', m:'혹독할 학'}, {c:'瘧', m:'학질 학'}, {c:'謔', m:'희롱할 학'}],
-'한': [{c:'韓', m:'나라 한'}, {c:'漢', m:'한나라 한'}, {c:'寒', m:'찰 한'}, {c:'限', m:'한할 한'}, {c:'閑', m:'막을 한'}, {c:'汗', m:'땀 한'}],
+'한': [{c:'韓', m:'나라 한'}, {c:'漢', m:'한나라 한'}, {c:'寒', m:'찰 한'}, {c:'限', m:'한할 한'}, {c:'閑', m:'막을 한'}, {c:'限', m:'한계 한'}, {c:'汗', m:'땀 한'}],
 '할': [{c:'割', m:'벨 할'}, {c:'轄', m:'관할 할'}],
-'함': [{c:'咸', m:'다 함'}, {c:'函', m:'상자 함'}, {c:'含', m:'먹음을 함'}, {c:'陷', m:'빠질 함'}, {c:'涵', m:'젖을 함'}, {c:'艦', m:'큰배 함'}, {c:'緘', m:'봉할 함'}],
+'함': [{c:'咸', m:'다 함'}, {c:'函', m:'상자 함'}, {c:'含', m:'먹음을 함'},{c:'陷', m:'빠질 함'}, {c:'涵', m:'젖을 함'}, {c:'艦', m:'큰배 함'}, {c:'緘', m:'봉할 함'}],
 '합': [{c:'合', m:'합할 합'}],
-'항': [{c:'港', m:'항구 항'}, {c:'抗', m:'막을 항'}, {c:'恒', m:'항상 항'}, {c:'航', m:'배 항'}, {c:'巷', m:'거리 항'}],
+'항': [{c:'港', m:'항구 항'}, {c:'抗', m:'막을 항'}, {c:'恒', m:'항상 항'}, {c:'港', m:'항구 항'}, {c:'抗', m:'막을 항'},
+{c:'航', m:'배 항'}, {c:'巷', m:'거리 항'}],
 '해': [{c:'海', m:'바다 해'}, {c:'害', m:'해할 해'}, {c:'解', m:'풀 해'}, {c:'亥', m:'돼지 해'}, {c:'偕', m:'함께 해'}, {c:'垓', m:'지경 해'}],
 '행': [{c:'行', m:'다닐 행'}, {c:'幸', m:'다행 행'}],
 '향': [{c:'向', m:'향할 향'}, {c:'鄕', m:'시골 향'}, {c:'香', m:'향기 향'}, {c:'享', m:'누릴 향'}, {c:'響', m:'울릴 향'}],
@@ -2936,24 +2931,28 @@ const DEFAULT_HANJA_DICT = {
 '헌': [{c:'憲', m:'법 헌'}, {c:'獻', m:'바칠 헌'}, {c:'軒', m:'집 헌'}],
 '험': [{c:'驗', m:'시험 험'}, {c:'險', m:'험할 험'}],
 '혁': [{c:'革', m:'가죽 혁'}, {c:'赫', m:'빛날 혁'}, {c:'奕', m:'클 혁'}, {c:'爀', m:'불빛 혁'}],
-'현': [{c:'現', m:'나타날 현'}, {c:'賢', m:'어질 현'}, {c:'玄', m:'검을 현'}, {c:'縣', m:'고을 현'}, {c:'弦', m:'시위 현'}, {c:'炫', m:'빛날 현'}, {c:'顯', m:'나타날 현'}, {c:'眩', m:'아찔할 현'}],
-'혈': [{c:'血', m:'피 혈'}, {c:'穴', m:'구멍 혈'}],
+'현': [{c:'現', m:'나타날 현'}, {c:'賢', m:'어질 현'}, {c:'玄', m:'검을 현'}, {c:'縣', m:'고을 현'}, {c:'弦', m:'시위 현'}, {c:'炫', m:'빛날 현'}, {c:'顯', m:'나타날  현'}, {c:'眩', m:'아찔할  현'}],
+'혈': [{c:'血', m:'피 혈'}, {c:'穴', m:'구멍  혈'}],
 '협': [{c:'協', m:'화합할 협'}, {c:'俠', m:'의기로울 협'}, {c:'峽', m:'골짜기 협'}, {c:'狹', m:'좁을 협'}, {c:'脅', m:'위협 협'}, {c:'挾', m:'낄 협'}],
 '형': [{c:'兄', m:'맏 형'}, {c:'形', m:'모양 형'}, {c:'刑', m:'형벌 형'}, {c:'型', m:'모형 형'}],
 '혜': [{c:'惠', m:'은혜 혜'}, {c:'慧', m:'슬기로울 혜'}, {c:'蕙', m:'난초 혜'}],
-'호': [{c:'好', m:'좋을 호'}, {c:'戶', m:'집 호'}, {c:'呼', m:'부를 호'}, {c:'湖', m:'호수 호'}, {c:'號', m:'이름 호'}, {c:'虎', m:'범 호'}, {c:'浩', m:'클 호'}, {c:'豪', m:'호걸 호'}],
-'혹': [{c:'或', m:'혹 혹'}, {c:'惑', m:'미혹할 혹'}],
-'혼': [{c:'魂', m:'넋 혼'}, {c:'婚', m:'혼인할 혼'}, {c:'混', m:'섞을 혼'}, {c:'昏', m:'어두울 혼'}],
-'홍': [{c:'紅', m:'붉을 홍'}, {c:'洪', m:'성 홍'}, {c:'弘', m:'넓을 홍'}, {c:'虹', m:'무지개 홍'}],
+'호': [{c:'好', m:'좋을 호'}, {c:'戶', m:'집 호'}, {c:'呼', m:'부를 호'}, {c:'湖', m:'호수 호'}, {c:'號', m:'이름 호'}, {c:'虎', m:'범 호'}, {c:'浩', m:'클 호'},
+{c:'豪', m:'호걸 호'}],
+'혹': [{c:'或', m:'혹 혹'}, {c:'惑', m:'미혹할 호'}],
+'혼': [{c:'魂', m:'넋 혼'}, {c:'婚', m:'혼인할 혼'}, {c:'婚', m:'혼인할 혼'}, 
+{c:'混', m:'섞을 혼'}, {c:'昏', m:'어두울 혼'},
+ {c:'混', m:'섞을 혼'}],
+'홍': [{c:'紅', m:'붉을 홍'}, {c:'洪', m:'성 홍'},{c:'弘', m:'넓을 홍'}, {c:'虹', m:'무지개 홍'}],
 '화': [{c:'火', m:'불 화'}, {c:'花', m:'꽃 화'}, {c:'話', m:'말씀 화'}, {c:'化', m:'될 화'}, {c:'和', m:'화할 화'}, {c:'畫', m:'그림 화'}, {c:'華', m:'빛날 화'}],
 '확': [{c:'確', m:'굳을 확'}, {c:'擴', m:'넓힐 확'}, {c:'穫', m:'거둘 확'}],
 '환': [{c:'患', m:'근심 환'}, {c:'歡', m:'기쁠 환'}, {c:'換', m:'바꿀 환'}, {c:'環', m:'고리 환'}, {c:'還', m:'돌아올 환'}, {c:'丸', m:'알 환'}, {c:'煥', m:'빛날 환'}, {c:'幻', m:'변할 환'}, {c:'喚', m:'부를 환'}, {c:'桓', m:'굳셀 환'}, {c:'宦', m:'벼슬 환'}],
-'활': [{c:'闊', m:'트일 활'}, {c:'猾', m:'교활할 활'}, {c:'豁', m:'뚫린골 활'}],
+'환': [{c:'患', m:'근심 환'}, {c:'歡', m:'기쁠 환'}, {c:'換', m:'바꿀 환'}, {c:'環', m:'고리 환'}, {c:'還', m:'돌아올 환'}, {c:'丸', m:'알 환'}, {c:'煥', m:'빛날 환'}, {c:'幻', m:'변할 환'}, {c:'喚', m:'부를 환'}, {c:'闊', m:'트일 활'}, {c:'猾', m:'교활할 활'}, {c:'豁', m:'뚫린골 활'}], 
 '황': [{c:'黃', m:'누를 황'}, {c:'皇', m:'임금 황'}, {c:'慌', m:'당황 황'}, {c:'荒', m:'거칠 황'}, {c:'凰', m:'봉황 황'}, {c:'況', m:'상황 황'}],
 '회': [{c:'會', m:'모일 회'}, {c:'回', m:'돌아올 회'}, {c:'悔', m:'뉘우칠 회'}, {c:'懷', m:'품을 회'}, {c:'灰', m:'재 회'}, {c:'膾', m:'회 회'}],
 '효': [{c:'孝', m:'효도 효'}, {c:'效', m:'본받을 효'}, {c:'曉', m:'새벽 효'}, {c:'酵', m:'발효 효'}, {c:'爻', m:'주역 효'}, {c:'梟', m:'올빼미 효'}],
 '후': [{c:'後', m:'뒤 후'}, {c:'厚', m:'두터울 후'}, {c:'侯', m:'제후 후'}, {c:'候', m:'기후 후'}, {c:'后', m:'임금 후'}],
-'훈': [{c:'訓', m:'가르칠 훈'}, {c:'勳', m:'공훈 훈'}, {c:'熏', m:'그을릴 훈'}, {c:'薰', m:'향기 훈'}],
+'훈': [{c:'訓', m:'가르칠 훈'}  ,{c:'勳', m:'공훈 훈'}, {c:'熏', m:'그을릴 훈'}, 
+{c:'薰', m:'향기 훈'}],
 '휴': [{c:'休', m:'쉴 휴'}],
 '흑': [{c:'黑', m:'검을 흑'}],
 '흡': [{c:'吸', m:'마실 흡'}],
@@ -3013,7 +3012,7 @@ hanjaModal.style.display = 'flex';
 }
 function closeHanjaModal() { hanjaModal.style.display = 'none'; }
 function openAddHanjaModal(char) {
-addHanjaTargetDesc.textContent = `'${char}' 글자에 추가할 한문을 입력하세요.`;
+
 document.getElementById('customHanjaChar').value = '';
 document.getElementById('customHanjaMeaning').value = '';
 addHanjaModal.style.display = 'flex';
@@ -3104,9 +3103,9 @@ else switchToBoard('symbolBoard1');
 });
 
 let sX = 0, sY = 0;
-settingBtn.addEventListener('touchstart', (e) => {
-    sX = e.changedTouches[0].clientX;
-    sY = e.changedTouches[0].clientY;
+settingBtn.addEventListener('touchstart', (e) => { 
+    sX = e.changedTouches[0].clientX; 
+    sY = e.changedTouches[0].clientY; 
 }, { passive: true });
 
 settingBtn.addEventListener('touchend', (e) => {
@@ -3114,17 +3113,12 @@ settingBtn.addEventListener('touchend', (e) => {
     let dx = t.clientX - sX;
     let dy = t.clientY - sY;
 
-    if (dx < -28 && Math.abs(dx) > Math.abs(dy)) {
-        commitCurrent();
-        hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-        lastSlideDir = '';
-        externalFinalCandidate = null;
+    if (dx < -15 && Math.abs(dx) > Math.abs(dy)) {
+        commitCurrent(); 
+        if (cursorPos > 0) cursorPos--; 
+        updateScreen(); 
+        
         let chars = Array.from(committedText);
-        if (cursorPos > chars.length) cursorPos = chars.length;
-        if (cursorPos > 0) cursorPos--;
-        renderVersion++;
-        updateScreen();
-
         let utf16Idx = getUtf16Index(chars, cursorPos);
         if (window.AndroidBridge && window.AndroidBridge.moveCursorStep) {
             window.AndroidBridge.moveCursorStep(-1);
@@ -3133,17 +3127,12 @@ settingBtn.addEventListener('touchend', (e) => {
         }
         return;
     }
-    if (dx > 28 && Math.abs(dx) > Math.abs(dy)) {
-        commitCurrent();
-        hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-        lastSlideDir = '';
-        externalFinalCandidate = null;
+    if (dx > 15 && Math.abs(dx) > Math.abs(dy)) {
+        commitCurrent(); 
         let charsList = Array.from(committedText);
-        if (cursorPos > charsList.length) cursorPos = charsList.length;
-        if (cursorPos < charsList.length) cursorPos++;
-        renderVersion++;
-        updateScreen();
-
+        if (cursorPos < charsList.length) cursorPos++; 
+        updateScreen(); 
+        
         let utf16Idx = getUtf16Index(charsList, cursorPos);
         if (window.AndroidBridge && window.AndroidBridge.moveCursorStep) {
             window.AndroidBridge.moveCursorStep(1);
@@ -3152,12 +3141,12 @@ settingBtn.addEventListener('touchend', (e) => {
         }
         return;
     }
-    if (dy > 25 && Math.abs(dy) > Math.abs(dx)) {
-        mainBoard.classList.remove('active');
+    if (dy > 20 && Math.abs(dy) > Math.abs(dx)) {
+        mainBoard.classList.remove('active'); 
         twinBoard.classList.add('active');
         return;
     }
-    if (Math.hypot(dx, dy) < 15) {
+    if (Math.abs(dx) < 15 && Math.abs(dy) < 15) {
         appendSpecial(' ');
     }
 });
@@ -3170,8 +3159,8 @@ if (dy > 25 && Math.abs(dy) > Math.abs(dx)) { twinBoard.classList.remove('active
 });
 
 let currentSlot = null, currentType = 'url';
-function getDB() {
-    let data = localStorage.getItem('fresh_design_db_v1');
+function getDB() { 
+    let data = localStorage.getItem('fresh_design_db_v1'); 
     let db = data ? JSON.parse(data) : {};
     if (!db['snippet_15']) {
         db['snippet_15'] = { title: "사용법", url: "https://shinminsu11.github.io/keyboard/노래.html" };
@@ -3203,7 +3192,7 @@ el.innerHTML = staticHtml + `<span class="content-text">${labelText}</span>`;
 document.querySelectorAll('.slot-key').forEach(el => {
 let slotKey = el.getAttribute('data-slot'), type = el.getAttribute('data-type');
 let pressTimer = null, isLongPress = false;
-el.addEventListener('touchstart', () => {
+el.addEventListener('touchstart', (e) => {
 isLongPress = false;
 if (pressTimer) clearTimeout(pressTimer);
 pressTimer = setTimeout(() => { isLongPress = true; openModal(slotKey, type); }, 550);
@@ -3238,7 +3227,7 @@ if (window.AndroidBridge && window.AndroidBridge.openUrl) {
 return;
 }
 }
-if (type === 'snippet' && val) {
+if (type === 'snippet' && val) { 
     commitCurrent();
     let textVal = (typeof val === 'object' && val.title) ? val.title : val;
     let chars = Array.from(committedText);
@@ -3246,13 +3235,13 @@ if (type === 'snippet' && val) {
     committedText = chars.join('');
     cursorPos += getCharLen(textVal);
     updateScreen();
-
+    
     if (window.AndroidBridge && window.AndroidBridge.commitText) {
         window.AndroidBridge.commitText(textVal);
     }
-
+    
     switchToBoard('mainBoard');
-    return;
+    return; 
 }
 });
 });
@@ -3266,12 +3255,7 @@ function calcInput(val) { document.getElementById('calcScreen').value += val; }
 function calcClear() { document.getElementById('calcScreen').value = ''; }
 function calcResult() {
 try {
-let expr = document.getElementById('calcScreen').value;
-if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
-    document.getElementById('calcScreen').value = '오류';
-    return;
-}
-let res = Function('"use strict"; return (' + expr + ')')();
+let res = eval(document.getElementById('calcScreen').value);
 document.getElementById('calcScreen').value = res;
 commitCurrent();
 let resStr = String(res);
@@ -3338,7 +3322,7 @@ function chooseSlotApp() {
             label.textContent = app.label || app.packageName || '앱';
             label.style.cssText = 'overflow-wrap:anywhere;font-weight:500;';
             button.appendChild(label);
-
+            
             let startX = 0, startY = 0, hasMoved = false;
 
             button.addEventListener('touchstart', (e) => {
@@ -3365,9 +3349,9 @@ function chooseSlotApp() {
                 if (hasMoved) return;
                 let db = getDB();
                 db[pendingAppSlot] = { type: 'app', title: app.label || app.packageName, packageName: app.packageName };
-                saveDB(db);
-                renderSlots();
-                closeInstalledApps();
+                saveDB(db); 
+                renderSlots(); 
+                closeInstalledApps(); 
                 pendingAppSlot = null;
                 showToast("저장되었습니다");
             };
@@ -3398,8 +3382,8 @@ function deleteSlotFromChoice() {
 function closeInstalledApps() { document.getElementById('installedAppsModal').style.display = 'none'; }
 
 function openModal(slotKey, type) {
-if (APP_SLOT_KEYS.has(slotKey)) {
-    pendingAppSlot = slotKey;
+if (APP_SLOT_KEYS.has(slotKey)) { 
+    pendingAppSlot = slotKey; 
     let db = getDB();
     let val = db[slotKey];
     let delRow = document.getElementById('slotChoiceDeleteRow');
@@ -3408,10 +3392,10 @@ if (APP_SLOT_KEYS.has(slotKey)) {
     } else {
         delRow.style.display = 'none';
     }
-    document.getElementById('slotChoiceModal').style.display = 'flex';
-    return;
+    document.getElementById('slotChoiceModal').style.display = 'flex'; 
+    return; 
 }
-currentSlot = slotKey;
+currentSlot = slotKey; 
 currentType = (slotKey === 'snippet_15') ? 'url' : type;
 let db = getDB(), val = db[slotKey] || {};
 if (slotKey === 'snippet_15' && !db['snippet_15']) {
@@ -3458,10 +3442,10 @@ showToast("저장되었습니다");
 
 function deleteData() {
 if (!currentSlot) return;
-let db = getDB();
-delete db[currentSlot];
-saveDB(db);
-renderSlots();
+let db = getDB(); 
+delete db[currentSlot]; 
+saveDB(db); 
+renderSlots(); 
 closeModal();
 showToast("삭제되었습니다");
 }
