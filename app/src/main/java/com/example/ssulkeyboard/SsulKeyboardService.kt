@@ -541,7 +541,7 @@ class SsulKeyboardService : InputMethodService() {
 
             internalSelectionUntil =
                 android.os.SystemClock.uptimeMillis() +
-                    120L
+                    150L
 
             val ic =
                 currentInputConnection
@@ -556,20 +556,24 @@ class SsulKeyboardService : InputMethodService() {
 
             try {
 
-                if (externalComposingActive) {
+                ic.beginBatchEdit()
+                try {
+                    // 기존 조합 중인 글자(예: '다')를 먼저 확정해 중복/잔류 방지
+                    try {
+                        ic.finishComposingText()
+                    } catch (_: Exception) {
+                    }
+                    externalComposingActive = false
 
-                    ic.finishComposingText()
+                    applyPendingExternalCursor(ic)
 
-                    externalComposingActive =
-                        false
+                    ic.commitText(
+                        text,
+                        1
+                    )
+                } finally {
+                    ic.endBatchEdit()
                 }
-
-                applyPendingExternalCursor(ic)
-
-                ic.commitText(
-                    text,
-                    1
-                )
 
                 if (
                     text.contains('\n') ||
@@ -1670,9 +1674,10 @@ class SsulKeyboardService : InputMethodService() {
         pendingExternalCursorUtf16 =
             newSelStart
 
-        suppressSelectionSyncUntil =
+        val syncDeadline =
             android.os.SystemClock.uptimeMillis() +
                 300L
+        suppressSelectionSyncUntil = syncDeadline
 
         webView.post {
 
@@ -1680,13 +1685,10 @@ class SsulKeyboardService : InputMethodService() {
                 "javascript:if(window.beginExternalCursorInsert) { window.beginExternalCursorInsert(); }",
                 null
             )
-        }
-
-        webView.post {
 
             if (
                 android.os.SystemClock.uptimeMillis()
-                <= suppressSelectionSyncUntil
+                <= syncDeadline
             ) {
 
                 syncHtmlWithNativeText()
