@@ -969,15 +969,6 @@ background: #e2e8f0;
 <script>
 let activeTestInput = document.getElementById('testInput');
 
-function clearExternalComposeState() {
-    if (typeof externalComposeTimer !== 'undefined' && externalComposeTimer) {
-        clearTimeout(externalComposeTimer);
-        externalComposeTimer = null;
-    }
-    externalFinalCandidate = null;
-    externalCursorInsertMode = false;
-}
-
 document.querySelectorAll('#testInput, #testTextarea').forEach(el => {
     el.addEventListener('focus', () => {
         activeTestInput = el;
@@ -991,7 +982,6 @@ document.querySelectorAll('#testInput, #testTextarea').forEach(el => {
         cursorPos = Array.from(subStrUtf16).length;
         committedText = fullStr;
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-        clearExternalComposeState();
         updateScreen();
     });
 
@@ -1038,7 +1028,6 @@ const addHanjaTargetDesc = document.getElementById('addHanjaTargetDesc');
 const toastMessage = document.getElementById('toastMessage');
 
 function syncCursorFromScreenSelection() {
-    clearExternalComposeState();
     hangulBuffer = { cho: -1, jung: -1, jong: -1 };
     lastSlideDir = '';
 
@@ -1070,7 +1059,7 @@ function syncCursorFromScreenSelection() {
         const prefixRange = document.createRange();
         prefixRange.setStart(afterSpan, 0);
         prefixRange.setEnd(range.startContainer, range.startOffset);
-        const offsetInAfter = Array.from(prefixRange.toString()).length;
+        const offsetInAfter = Math.min(Array.from(afterSpan.textContent || '').length, Array.from(prefixRange.toString()).length);
         cursorPos = beforeLen + currentLen + offsetInAfter;
     }
     updateScreen();
@@ -1115,11 +1104,16 @@ window.resetKeyboardBuffer = resetKeyboardBuffer;
 
 function resetKeyboardBuffer() {
     cancelPasteJob();
-    clearExternalComposeState();
+    if (externalComposeTimer) {
+        clearTimeout(externalComposeTimer);
+        externalComposeTimer = null;
+    }
     committedText = '';
     cursorPos = 0;
     hangulBuffer = { cho: -1, jung: -1, jong: -1 };
     lastSlideDir = '';
+    externalFinalCandidate = null;
+    externalCursorInsertMode = false;
     if (typeof updateScreen === 'function') {
         updateScreen();
     }
@@ -1140,7 +1134,6 @@ window.setNativeCursorPosition = function(start, end) {
     cursorPos = Array.from(before).length;
 
     hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-    clearExternalComposeState();
     lastSlideDir = '';
 };
 
@@ -1163,7 +1156,6 @@ window.syncNativeText = function(before, after) {
     committedText = before + after;
     cursorPos = nextCharPos;
     hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-    clearExternalComposeState();
     lastSlideDir = '';
 };
 
@@ -1175,7 +1167,8 @@ window.syncNativeTextAfterDelete = function(before, after, mode) {
     committedText = before + after;
     cursorPos = Array.from(before).length;
     hangulBuffer = { cho: -1, jung: -1, jong: -1 };
-    clearExternalComposeState();
+    externalFinalCandidate = null;
+    externalCursorInsertMode = false;
     lastSlideDir = '';
 
     const chars = Array.from(committedText);
@@ -1357,7 +1350,10 @@ window.beginExternalCursorInsert = function() {
 
 window.finishExternalInsert = function(fullText, utf16Cursor) {
     try {
-        clearExternalComposeState();
+        if (externalComposeTimer) {
+            clearTimeout(externalComposeTimer);
+            externalComposeTimer = null;
+        }
         fullText = (fullText == null) ? '' : String(fullText);
         let pos = Number(utf16Cursor);
         if (!Number.isFinite(pos)) pos = fullText.length;
@@ -1368,6 +1364,8 @@ window.finishExternalInsert = function(fullText, utf16Cursor) {
         cursorPos = Array.from(left).length;
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
         lastSlideDir = '';
+        externalFinalCandidate = null;
+        externalCursorInsertMode = false;
         renderVersion++;
         renderRequested = false;
 
@@ -1800,11 +1798,11 @@ appendHangul(newVowel);
 }
 
 function backspaceHangul() {
-    clearExternalComposeState();
-
     if (window.AndroidBridge && window.AndroidBridge.deleteText) {
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
         lastSlideDir = '';
+        externalFinalCandidate = null;
+        externalCursorInsertMode = false;
         window.AndroidBridge.deleteText();
         return;
     }
@@ -1830,6 +1828,8 @@ function backspaceHangul() {
         cursorPos--;
     }
     lastSlideDir = '';
+    externalFinalCandidate = null;
+    externalCursorInsertMode = false;
     updateScreen();
 }
 
@@ -1890,12 +1890,13 @@ let diffY = endY - bsStartY;
 
 if (diffX < -30 && Math.abs(diffX) > Math.abs(diffY)) {
     try {
-        clearExternalComposeState();
         commitCurrent();
         const totalUtf16 = committedText.length;
         const totalChars = Array.from(committedText).length;
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
         lastSlideDir = '';
+        externalFinalCandidate = null;
+        externalCursorInsertMode = false;
 
         if (window.AndroidBridge &&
             window.AndroidBridge.deleteAllByKeyEvents) {
@@ -1919,10 +1920,11 @@ if (diffX < -30 && Math.abs(diffX) > Math.abs(diffY)) {
 
 if (diffX > 30 && Math.abs(diffX) > Math.abs(diffY)) {
     try {
-        clearExternalComposeState();
         commitCurrent();
         hangulBuffer = { cho: -1, jung: -1, jong: -1 };
         lastSlideDir = '';
+        externalFinalCandidate = null;
+        externalCursorInsertMode = false;
 
         let fullStr = committedText;
         let charArray = Array.from(fullStr);
@@ -1972,11 +1974,10 @@ bsHasSwiped = false;
 
 function appendSpecial(char) {
 if (!char) return;
-
-clearExternalComposeState();
 commitCurrent();
 hangulBuffer = { cho: -1, jung: -1, jong: -1 };
 lastSlideDir = '';
+externalFinalCandidate = null;
 
 let chars = Array.from(committedText);
 chars.splice(cursorPos, 0, char);
@@ -1989,16 +1990,13 @@ if (window.AndroidBridge && window.AndroidBridge.commitText) {
 updateScreen();
 }
 
-let lastSpaceTouchTime = 0;
 document.querySelectorAll('.space-key-common').forEach(btn => {
     btn.addEventListener('touchend', (e) => {
         e.preventDefault();
-        lastSpaceTouchTime = Date.now();
         appendSpecial(' ');
     });
     btn.addEventListener('click', (e) => {
         e.preventDefault();
-        if (Date.now() - lastSpaceTouchTime < 350) return;
         appendSpecial(' ');
     });
 });
@@ -2006,7 +2004,6 @@ document.querySelectorAll('.space-key-common').forEach(btn => {
 document.querySelectorAll('.enter-btn').forEach(btn => {
     const handleEnter = (e) => {
         e.preventDefault();
-        clearExternalComposeState();
         commitCurrent();
         if (window.AndroidBridge && window.AndroidBridge.isSearchField && window.AndroidBridge.isSearchField()) {
             window.AndroidBridge.performSearch();
@@ -2425,7 +2422,6 @@ history.forEach((text, index) => {
 
             parts.forEach((part, partIndex) => {
                 if (part) {
-                    clearExternalComposeState();
                     commitCurrent();
                     lastSlideDir = '';
                     let chars = Array.from(committedText);
@@ -2439,7 +2435,6 @@ history.forEach((text, index) => {
                 }
 
                 if (partIndex < parts.length - 1) {
-                    clearExternalComposeState();
                     commitCurrent();
                     lastSlideDir = '';
                     let chars = Array.from(committedText);
@@ -2597,7 +2592,6 @@ renderEmojiModal();
 openEmojiModal();
 }
 function selectEmoji(emoji) {
-clearExternalComposeState();
 commitCurrent();
 lastSlideDir = '';
 let chars = Array.from(committedText);
@@ -3119,7 +3113,6 @@ settingBtn.addEventListener('touchend', (e) => {
     let dy = t.clientY - sY;
 
     if (dx < -28 && Math.abs(dx) > Math.abs(dy)) {
-        clearExternalComposeState();
         commitCurrent();
         if (cursorPos > 0) cursorPos--;
         updateScreen();
@@ -3134,7 +3127,6 @@ settingBtn.addEventListener('touchend', (e) => {
         return;
     }
     if (dx > 28 && Math.abs(dx) > Math.abs(dy)) {
-        clearExternalComposeState();
         commitCurrent();
         let charsList = Array.from(committedText);
         if (cursorPos < charsList.length) cursorPos++;
@@ -3235,7 +3227,6 @@ return;
 }
 }
 if (type === 'snippet' && val) {
-    clearExternalComposeState();
     commitCurrent();
     let textVal = (typeof val === 'object' && val.title) ? val.title : val;
     let chars = Array.from(committedText);
@@ -3270,7 +3261,6 @@ if (!/^[0-9+\-*/().\s]+$/.test(expr)) {
 }
 let res = Function('"use strict"; return (' + expr + ')')();
 document.getElementById('calcScreen').value = res;
-clearExternalComposeState();
 commitCurrent();
 let resStr = String(res);
 let chars = Array.from(committedText);
