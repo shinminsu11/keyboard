@@ -1980,13 +1980,15 @@ lastSlideDir = '';
 externalFinalCandidate = null;
 
 let chars = Array.from(committedText);
-chars.splice(cursorPos, 0, char);
+let insertAt = Math.max(0, Math.min(cursorPos, chars.length));
+chars.splice(insertAt, 0, char);
 committedText = chars.join('');
-cursorPos += getCharLen(char);
+cursorPos = insertAt + getCharLen(char);
 
 if (window.AndroidBridge && window.AndroidBridge.commitText) {
     window.AndroidBridge.commitText(char);
 }
+renderVersion++;
 updateScreen();
 }
 
@@ -3114,10 +3116,15 @@ settingBtn.addEventListener('touchend', (e) => {
 
     if (dx < -28 && Math.abs(dx) > Math.abs(dy)) {
         commitCurrent();
+        hangulBuffer = { cho: -1, jung: -1, jong: -1 };
+        lastSlideDir = '';
+        externalFinalCandidate = null;
+        let chars = Array.from(committedText);
+        if (cursorPos > chars.length) cursorPos = chars.length;
         if (cursorPos > 0) cursorPos--;
+        renderVersion++;
         updateScreen();
 
-        let chars = Array.from(committedText);
         let utf16Idx = getUtf16Index(chars, cursorPos);
         if (window.AndroidBridge && window.AndroidBridge.moveCursorStep) {
             window.AndroidBridge.moveCursorStep(-1);
@@ -3128,8 +3135,13 @@ settingBtn.addEventListener('touchend', (e) => {
     }
     if (dx > 28 && Math.abs(dx) > Math.abs(dy)) {
         commitCurrent();
+        hangulBuffer = { cho: -1, jung: -1, jong: -1 };
+        lastSlideDir = '';
+        externalFinalCandidate = null;
         let charsList = Array.from(committedText);
+        if (cursorPos > charsList.length) cursorPos = charsList.length;
         if (cursorPos < charsList.length) cursorPos++;
+        renderVersion++;
         updateScreen();
 
         let utf16Idx = getUtf16Index(charsList, cursorPos);
