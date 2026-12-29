@@ -2178,7 +2178,7 @@ let up = key.getAttribute('data-up');
 let right = key.getAttribute('data-right');
 let down = key.getAttribute('data-down');
 
-if (Math.abs(diffX) > Math.abs(diffY) && diffX > 32 && right) {
+if (Math.abs(diffX) > Math.abs(diffY) && diffX > 34 && right) {
 appendHangul(right);
 return;
 }
@@ -2186,7 +2186,7 @@ if (Math.abs(diffY) > Math.abs(diffX) && diffY < -30 && up) {
 appendHangul(up);
 return;
 }
-if (Math.abs(diffY) > Math.abs(diffX) && diffY > 30 && down) {
+if (Math.abs(diffY) > Math.abs(diffX) && diffY > 34 && down) {
 appendHangul(down);
 return;
 }
